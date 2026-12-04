@@ -111,6 +111,9 @@ section{padding:76px 0;}
 .empty-note{padding:36px 32px;background:var(--paper-2);border:1px solid var(--line);color:var(--muted);max-width:68ch;}
 .empty-note strong{color:var(--ink);font-weight:600;}
 
+/* Visible to screen readers and search engines only */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
+
 /* ---------- Footer ---------- */
 footer.site{background:var(--ink);color:#cfd2d8;padding:64px 0 40px;}
 footer .f-grid{display:grid;grid-template-columns:2fr 1fr;gap:40px;}
