@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="livre.css">
+<link rel="stylesheet" href="livre.css?v=2">
 </head>
 <body>
 
@@ -48,7 +48,7 @@
           <h1>Retraites</h1>
           <p class="subtitle">Réconcilier<br>les générations</p>
           <p class="meta">Parution le 7 janvier 2027</p>
-          <p class="lede">Pourquoi la France est-elle le seul pays à rejouer, à chaque législature, la même crise des retraites&nbsp;? Ce livre montre que nos difficultés ne tiennent pas qu’à la démographie&nbsp;: elles résultent aussi de choix politiques faits au profit des générations aujourd’hui retraitées.</p>
+          <p class="lede">Pourquoi la France est-elle le seul pays à rejouer, à chaque législature, la même tragédie politique autour des retraites&nbsp;? La démographie n’explique pas tout&nbsp;: nos voisins vieillissent aussi, et leurs régimes s’ajustent sans bruit. Depuis la Seconde Guerre mondiale, notre système par répartition n’a jamais respecté la règle d’or, selon laquelle la pension qu’une génération récupère, par euro cotisé, doit suivre la croissance du pays. Chaque génération de retraités a reçu davantage, laissant aux suivantes des cotisations toujours plus lourdes. Cet essai éclaire cette dérive, ses conséquences pour les jeunes et pour le travail, et les réformes qui permettraient enfin de réconcilier les générations.</p>
           <!-- Liens vérifiés le 4 déc. 2026. À AJOUTER quand les fiches existeront :
                PUF (puf.com, pas encore en ligne) et Fnac (fiche non vérifiable). -->
           <div class="cta-row">
@@ -63,14 +63,47 @@
   <section>
     <div class="wrap">
       <div class="section-head">
-        <p class="eyebrow">À propos du livre</p>
-        <h2>Comprendre les dérives du système pour mieux le réformer</h2>
+        <p class="eyebrow">Le livre en graphiques</p>
+        <h2>Trois graphiques pour comprendre</h2>
       </div>
-      <div class="prose">
-        <p>La France a fait le choix d’un système de retraite presque exclusivement fondé sur la répartition. Conçu dans un contexte démographique et économique très différent de celui d’aujourd’hui, il occupe une place centrale dans les débats sur le coût du travail, les finances publiques et les relations entre générations.</p>
-        <p>Les retraites sont au cœur des difficultés économiques du pays. Elles pèsent sur la rémunération du travail, amputée par des cotisations élevées, sur la croissance, freinée par la fiscalité nécessaire au financement du vieillissement, et sur les finances publiques, dont le déficit s’explique pour moitié par le solde négatif du système de retraite. Elles seront au cœur de la campagne présidentielle de 2027.</p>
-        <p>Le débat public reste pourtant confus, souvent réduit à l’âge légal ou au déficit de l’année. Cet essai propose une grille de lecture claire et accessible&nbsp;: il rappelle les principes d’un système par répartition, montre comment le système français s’en est écarté, analyse les conséquences économiques et sociales de ces dérives et trace des pistes de réforme pour que la France puisse de nouveau se projeter vers l’avenir.</p>
+
+      <!-- Graphiques redessinés à partir de « Sylvain CATHERINE_données graphiques.xlsx »
+           par Livre/Infographies/graphiques_site_web.py -->
+      <div class="slideshow" role="region" aria-roledescription="carrousel" aria-label="Graphiques du livre">
+        <div class="slides" tabindex="0">
+          <figure class="slide" id="graphique-1" aria-roledescription="diapositive" aria-label="Graphique 1 sur 3">
+            <figcaption><span class="g-num">Graphique 1</span>Évolution du salaire moyen et des cotisations sociales</figcaption>
+            <a class="g-img" href="../images/livre/graphique-1.svg" target="_blank" rel="noopener" title="Agrandir le graphique">
+              <img src="../images/livre/graphique-1.svg" width="960" height="580" alt="Graphique : de 1950 à 2020, le coût employeur d’un salarié payé au salaire moyen passe d’environ 1 000 à 4 900 euros par mois (euros de 2026). La part des cotisations retraite s’élargit continûment, tandis que le salaire net progresse beaucoup moins vite que le coût du travail.">
+            </a>
+            <p class="g-note">Montants mensuels en euros constants de 2026 pour un salarié à temps plein rémunéré au salaire moyen (non-cadre du secteur privé). Sources&nbsp;: Insee, IPP, DREES&nbsp;; calculs de l’auteur.</p>
+          </figure>
+          <figure class="slide" id="graphique-2" aria-roledescription="diapositive" aria-label="Graphique 2 sur 3">
+            <figcaption><span class="g-num">Graphique 2</span>Taux de rendement du système de retraite par cohorte</figcaption>
+            <a class="g-img" href="../images/livre/graphique-2.svg" target="_blank" rel="noopener" title="Agrandir le graphique">
+              <img src="../images/livre/graphique-2.svg" width="960" height="580" loading="lazy" alt="Graphique : pour les générations nées entre 1940 et 1975, le rendement servi par le système de retraite, de 3,5 % à 1,25 % par an, reste toujours supérieur à la règle d’or, c’est-à-dire à la croissance de l’économie, qui passe de 2 % à 1 %. L’écart entre les deux courbes est reporté sur les générations suivantes.">
+            </a>
+            <p class="g-note">Rendement réel annualisé des cotisations par année de naissance, pour un salarié non cadre du privé à carrière complète. La règle d’or correspond à la croissance de l’économie entre les 40 et les 70&nbsp;ans de chaque génération. Sources&nbsp;: COR, rapport annuel 2025&nbsp;; calculs de l’auteur.</p>
+          </figure>
+          <figure class="slide" id="graphique-3" aria-roledescription="diapositive" aria-label="Graphique 3 sur 3">
+            <figcaption><span class="g-num">Graphique 3</span>Taux de récupération par type de système de retraite</figcaption>
+            <a class="g-img" href="../images/livre/graphique-3.svg" target="_blank" rel="noopener" title="Agrandir le graphique">
+              <img src="../images/livre/graphique-3.svg" width="960" height="580" loading="lazy" alt="Graphique : pour les départs à la retraite de 1989 à 2023, un système entièrement investi en actions françaises (CAC 40) rend entre 2 et 7 fois les cotisations versées, contre environ 1,5 à 2,3 fois pour un système à comptes notionnels ; le système mixte se situe entre les deux.">
+            </a>
+            <p class="g-note">Pensions reçues rapportées aux cotisations versées, en euros constants, selon l’année de départ à la retraite. Carrière de 43&nbsp;ans, rente viagère sur 20&nbsp;ans. Sources&nbsp;: D.&nbsp;Le&nbsp;Bris, Insee, Maddison Project&nbsp;; calculs de l’auteur.</p>
+          </figure>
+        </div>
+        <div class="s-controls">
+          <button type="button" class="s-btn" data-dir="-1" aria-label="Graphique précédent">←</button>
+          <div class="s-dots">
+            <button type="button" class="s-dot" aria-label="Graphique 1" aria-current="true"></button>
+            <button type="button" class="s-dot" aria-label="Graphique 2"></button>
+            <button type="button" class="s-dot" aria-label="Graphique 3"></button>
+          </div>
+          <button type="button" class="s-btn" data-dir="1" aria-label="Graphique suivant">→</button>
+        </div>
       </div>
+
       <!-- À COMPLÉTER : vérifier le nombre de pages -->
       <div class="details">
         <div><span class="k">Éditeur</span><span class="v">PUF</span></div>
@@ -100,6 +133,36 @@
     <div class="colophon">© 2026 Sylvain Catherine</div>
   </div>
 </footer>
+
+<script>
+/* Diaporama des graphiques : défilement natif (scroll-snap), boutons, points et flèches du clavier. */
+(function () {
+  var track = document.querySelector('.slides');
+  if (!track) return;
+  var slides = track.querySelectorAll('.slide');
+  var dots = document.querySelectorAll('.s-dot');
+  var current = 0;
+  function go(i) {
+    current = (i + slides.length) % slides.length;
+    track.scrollTo({ left: slides[current].offsetLeft - track.offsetLeft, behavior: 'smooth' });
+  }
+  function sync() {
+    var i = Math.round(track.scrollLeft / track.clientWidth);
+    if (i === current && dots[i].hasAttribute('aria-current')) return;
+    current = i;
+    dots.forEach(function (d, k) { k === i ? d.setAttribute('aria-current', 'true') : d.removeAttribute('aria-current'); });
+  }
+  document.querySelectorAll('.s-btn').forEach(function (b) {
+    b.addEventListener('click', function () { go(current + Number(b.dataset.dir)); });
+  });
+  dots.forEach(function (d, k) { d.addEventListener('click', function () { go(k); }); });
+  track.addEventListener('scroll', function () { window.requestAnimationFrame(sync); }, { passive: true });
+  track.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight') { e.preventDefault(); go(current + 1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); go(current - 1); }
+  });
+})();
+</script>
 
 </body>
 </html>
