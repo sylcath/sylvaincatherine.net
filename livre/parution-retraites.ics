@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//sylvaincatherine.net//Livre//FR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:parution-retraites-20270107@sylvaincatherine.net
+DTSTAMP:20261206T120000Z
+DTSTART;VALUE=DATE:20270107
+DTEND;VALUE=DATE:20270108
+SUMMARY:Parution de « Retraites. Réconcilier les générations » (PUF)
+DESCRIPTION:Le livre de Sylvain Catherine paraît aux Presses Universitaires
+  de France. https://sylvaincatherine.net/livre/
+URL:https://sylvaincatherine.net/livre/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Parution de « Retraites. Réconcilier les générations »
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+END:VCALENDAR
