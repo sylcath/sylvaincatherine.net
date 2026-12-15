@@ -18,6 +18,7 @@
   var COLON = EN ? ': ' : NBSP + ': ';
   function tr(fr, en) { return EN ? en : fr; }
   function nm(c) { return EN ? (c.nom_en || c.nom) : c.nom; }
+  function shortName(c) { return c.europe ? 'Europe' : nm(c); }
   function sgn(v, s) { return (v < 0 ? MINUS : '') + s; }
   function num0(v) { return sgn(v, nf0.format(Math.abs(v))); }
   function num1(v) { return sgn(v, nf1.format(Math.abs(v))); }
@@ -29,7 +30,6 @@
   function isNum(v) { return typeof v === 'number' && isFinite(v); }
   var NA = tr('n.d.', 'n.a.');
 
-  var SHOWN_CODE = { EL: 'GR', EU: 'Europe' };
 
   var MEASURES = {
     n: { y: 'pension_nette_salaire_net', w: 'annees_salaire_n', short: tr('Pension nette / salaire net', 'Net pension / net wage'),
@@ -222,6 +222,10 @@
       G.rectA = el('rect', { fill: 'var(--c-a)', 'fill-opacity': 0.07, stroke: 'var(--c-a)', 'stroke-width': 1.5 }, G.rects);
       G.rectB = el('rect', { fill: 'var(--c-b)', 'fill-opacity': 0.07, stroke: 'var(--c-b)', 'stroke-width': 1.5 }, G.rects);
       G.rectH = el('rect', { fill: 'var(--bubble)', 'fill-opacity': 0.06, stroke: '#3e5a7e', 'stroke-width': 1, 'stroke-dasharray': '4 3' }, G.rects);
+      // Equal-generosity curves through the two compared countries, and the gap between them.
+      G.curveB = el('path', { fill: 'none', stroke: 'var(--c-b)', 'stroke-width': 2, 'stroke-dasharray': '6 4' }, G.rects);
+      G.curveA = el('path', { fill: 'none', stroke: 'var(--c-a)', 'stroke-width': 2, 'stroke-dasharray': '6 4' }, G.rects);
+      G.gap = el('g', { class: 'gap' }, svg);
     }
 
     points.forEach(function (c) {
@@ -229,7 +233,7 @@
       var dot = el('circle', { class: 'dot', cx: 0, cy: 0, r: 0 }, g);
       var core = c.europe ? el('circle', { r: 3, cx: 0, cy: 0 }, g) : null;
       var lab = el('text', { class: 'clabel' + (c.europe ? ' eu' : ''), 'text-anchor': 'middle', dy: '0.35em' }, G.labels);
-      lab.textContent = SHOWN_CODE[c.code] || c.code;
+      lab.textContent = shortName(c);   // full country name
       C.items[c.code] = { c: c, g: g, dot: dot, core: core, lab: lab, cur: null, tgt: null };
       g.addEventListener('focus', function () { setHover(c.code, C); });
       g.addEventListener('blur', function () { if (hoverCode === c.code) setHover(null); });
@@ -423,6 +427,49 @@
     rectFor(main.G.rectA, state.a);
     rectFor(main.G.rectB, state.b);
     rectFor(main.G.rectH, hoverCode && hoverCode !== state.a && hoverCode !== state.b ? hoverCode : null);
+    drawGap(curveFor(main.G.curveA, state.a), curveFor(main.G.curveB, state.b));
+  }
+  // The curve x * y = k through a bubble's current position; returns k (null if not drawn).
+  function curveFor(path, code) {
+    var it = code && main.items[code], g = main.geo;
+    var k = null, ig = null;
+    if (it && it.cur) {
+      var x = g.x0 + (it.cur.cx - g.m.l) / g.pw * (g.x1 - g.x0);
+      var y = g.y0 + (g.m.t + g.ph - it.cur.cy) / g.ph * (g.y1 - g.y0);
+      k = x * y; ig = k > 0 ? isoGeom(g, k) : null;
+    }
+    if (!ig) { path.style.display = 'none'; return null; }
+    path.style.display = '';
+    path.setAttribute('d', ptsToD(ig.pts));
+    return k;
+  }
+  // Gap between the two curves, in % of country B's cumulative pension, rounded to the unit.
+  function gapPct() {
+    var w = MEASURES[state.mesure].w;
+    var a = state.a && main.items[state.a], b = state.b && main.items[state.b];
+    if (!a || !b || !isNum(a.c[w]) || !isNum(b.c[w]) || !(b.c[w] > 0)) return null;
+    return Math.round((a.c[w] / b.c[w] - 1) * 100) || 0;
+  }
+  // Drawn along the top edge, where both curves leave the plot: at a given pension level the
+  // horizontal gap between the curves is the same ratio as at any other level.
+  function drawGap(kA, kB) {
+    var G = main.G, g = main.geo, p = gapPct();
+    G.gap.textContent = '';
+    if (kA == null || kB == null || p == null || G.gap.style.display === 'none') return;
+    var xa = g.sx(Math.min(g.x1, kA / g.y1)), xb = g.sx(Math.min(g.x1, kB / g.y1));
+    var top = g.m.t, yl = top - 4;
+    el('line', { x1: xb, x2: xa, y1: yl, y2: yl, stroke: 'var(--text-2)', 'stroke-width': 1 }, G.gap);
+    if (Math.abs(xa - xb) > 9) {
+      var d = xa > xb ? -1 : 1;
+      el('path', { d: 'M' + xa + ',' + yl + 'l' + (5 * d) + ',-3v6Z', fill: 'var(--text-2)' }, G.gap);
+    }
+    el('line', { x1: xb, x2: xb, y1: top - 8, y2: top, stroke: 'var(--c-b)', 'stroke-width': 2 }, G.gap);
+    el('line', { x1: xa, x2: xa, y1: top - 8, y2: top, stroke: 'var(--c-a)', 'stroke-width': 2 }, G.gap);
+    var t = el('text', { class: 'gap-label', x: (xa + xb) / 2, y: top - 11, 'text-anchor': 'middle' }, G.gap);
+    t.textContent = plus0(p) + PCT;
+    var tw = 0; try { tw = t.getComputedTextLength(); } catch (e) { tw = 0; }
+    var half = (tw || 40) / 2 + 2;
+    t.setAttribute('x', Math.max(g.m.l + half, Math.min(g.m.l + g.pw - half, (xa + xb) / 2)));
   }
 
   function update(C, animate) {
@@ -490,39 +537,60 @@
       return true;
     }
     function pri(it) { return !!(it.sel || it.c.europe); }
+    function rank(it) { return it.sel ? 0 : it.c.europe ? 1 : 2; }   // selected countries first, then Europe
     list.slice().sort(function (p, q) {
-      if (pri(p) !== pri(q)) return pri(p) ? -1 : 1;
+      if (rank(p) !== rank(q)) return rank(p) - rank(q);
       return q.tgt.r - p.tgt.r;
     }).forEach(function (it) {
-      var t = it.tgt, w = it.lab.textContent.length * 8 + 2, hh = it.c.europe ? 15 : 13;
+      var t = it.tgt, hh = it.c.europe ? 15 : 13;
       var lab = it.lab;
       lab.classList.remove('inv');
       lab.style.display = '';
+      // Names vary in length: measure the rendered text (estimate if the chart is not rendered).
+      var tw = 0;
+      try { tw = lab.getComputedTextLength(); } catch (e) { tw = 0; }
+      var w = (tw || lab.textContent.length * 7) + 4;
       var bIn = { x0: t.cx - w / 2, x1: t.cx + w / 2, y0: t.cy - hh / 2, y1: t.cy + hh / 2, it: it };
-      if (t.r >= 13 && (it.sel || insideOk(bIn))) {
+      if (t.r >= 13 && w <= 2 * t.r - 2 && insideOk(bIn)) {   // inside the bubble only if the name fits
         boxes.push(bIn);
         lab.setAttribute('x', t.cx); lab.setAttribute('y', t.cy); lab.setAttribute('text-anchor', 'middle');
         if (it.inv) lab.classList.add('inv');
         return;
       }
-      var gap = 3, r = t.r;
-      var cands = [
-        [t.cx + r + gap, t.cy, 'start'], [t.cx - r - gap, t.cy, 'end'],
-        [t.cx, t.cy - r - gap - hh / 2, 'middle'], [t.cx, t.cy + r + gap + hh / 2, 'middle'],
-        [t.cx + r * 0.7 + gap, t.cy - r * 0.7 - hh / 2, 'start'], [t.cx + r * 0.7 + gap, t.cy + r * 0.7 + hh / 2, 'start'],
-        [t.cx - r * 0.7 - gap, t.cy - r * 0.7 - hh / 2, 'end'], [t.cx - r * 0.7 - gap, t.cy + r * 0.7 + hh / 2, 'end']
-      ];
-      for (var i = 0; i < cands.length; i++) {
-        var c = cands[i];
-        var x0 = c[2] === 'start' ? c[0] : c[2] === 'end' ? c[0] - w : c[0] - w / 2;
-        var b = { x0: x0, x1: x0 + w, y0: c[1] - hh / 2, y1: c[1] + hh / 2, it: it };
-        if (free(b) || (pri(it) && i === cands.length - 1)) {
-          boxes.push(b);
-          lab.setAttribute('x', c[0]); lab.setAttribute('y', c[1]); lab.setAttribute('text-anchor', c[2]);
-          return;
-        }
+      var r = t.r;
+      function ring(gap) {
+        return [
+          [t.cx + r + gap, t.cy, 'start'], [t.cx - r - gap, t.cy, 'end'],
+          [t.cx, t.cy - r - gap - hh / 2, 'middle'], [t.cx, t.cy + r + gap + hh / 2, 'middle'],
+          [t.cx + r * 0.7 + gap, t.cy - r * 0.7 - hh / 2, 'start'], [t.cx + r * 0.7 + gap, t.cy + r * 0.7 + hh / 2, 'start'],
+          [t.cx - r * 0.7 - gap, t.cy - r * 0.7 - hh / 2, 'end'], [t.cx - r * 0.7 - gap, t.cy + r * 0.7 + hh / 2, 'end']
+        ];
       }
-      lab.style.display = 'none';
+      function boxAt(c) {
+        var x0 = c[2] === 'start' ? c[0] : c[2] === 'end' ? c[0] - w : c[0] - w / 2;
+        return { x0: x0, x1: x0 + w, y0: c[1] - hh / 2, y1: c[1] + hh / 2, it: it };
+      }
+      function put(c, b) {
+        boxes.push(b);
+        lab.setAttribute('x', c[0]); lab.setAttribute('y', c[1]); lab.setAttribute('text-anchor', c[2]);
+      }
+      function inPlot(b) { return b.x0 >= g.m.l + 1 && b.x1 <= g.m.l + g.pw - 1 && b.y0 >= g.m.t + 1 && b.y1 <= g.m.t + g.ph - 1; }
+      var near = ring(3), i, c, b;
+      for (i = 0; i < near.length; i++) { c = near[i]; b = boxAt(c); if (free(b)) { put(c, b); return; } }
+      if (!pri(it)) { lab.style.display = 'none'; return; }
+      // The selected countries and Europe are labelled next to their bubble if possible:
+      // over smaller bubbles if need be (never over a selected one or another label), else further out.
+      // Only the selected countries are labelled whatever the crowding; Europe's marker is in the legend.
+      function clearOfSelected(bb) {
+        for (var j = 0; j < list.length; j++) { var o = list[j]; if (o !== it && o.sel && overlapsBubble(bb, o)) return false; }
+        return true;
+      }
+      for (i = 0; i < near.length; i++) { c = near[i]; b = boxAt(c); if (inPlot(b) && !hits(b) && clearOfSelected(b)) { put(c, b); return; } }
+      var far = ring(3 + hh).concat(ring(3 + 2 * hh)), all = near.concat(far);
+      for (i = 0; i < far.length; i++) { c = far[i]; b = boxAt(c); if (free(b)) { put(c, b); return; } }
+      if (!it.sel) { lab.style.display = 'none'; return; }
+      for (i = 0; i < all.length; i++) { c = all[i]; b = boxAt(c); if (inPlot(b) && !hits(b)) { put(c, b); return; } }
+      c = near[near.length - 1]; put(c, boxAt(c));
     });
     points.forEach(function (c) { if (!C.items[c.code].tgt) C.items[c.code].lab.style.display = 'none'; });
   }
@@ -643,6 +711,7 @@
       placeLabels(C, drawn(C));
     });
     drawRects();
+    renderLegend(main);
     if (hoverCode && hoverChart) showTip(hoverChart, hoverCode);
     writeHash();
   }
@@ -710,6 +779,20 @@
       var isvg = el('svg', { width: 26, height: 12, 'aria-hidden': 'true' }, iso);
       el('path', { d: 'M1,2 Q9,9 25,10', fill: 'none', stroke: '#aebccd', 'stroke-width': 1.5 }, isvg);
       iso.appendChild(document.createTextNode(tr('Courbes d’égale générosité, en années de salaire', 'Equal-generosity curves, in years of wages')));
+      var w = MEASURES[state.mesure].w;
+      var sel = [['a', state.a], ['b', state.b]].filter(function (s) { var it = s[1] && main.items[s[1]]; return it && isNum(it.c[w]); });
+      if (sel.length) {
+        var cv = legendItem(lg, null);
+        var csvg = el('svg', { width: 26, height: 14, 'aria-hidden': 'true' }, cv);
+        sel.forEach(function (s, i) {
+          el('path', { d: i ? 'M1,7 Q9,13 25,14' : 'M1,0 Q9,7 25,8', fill: 'none', stroke: 'var(--c-' + s[0] + ')', 'stroke-width': 2, 'stroke-dasharray': '4 3' }, csvg);
+        });
+        var p = gapPct(), txt;
+        if (sel.length === 1) txt = tr('Courbe d’égale générosité du pays comparé', 'Equal-generosity curve of the compared country');
+        else txt = tr('Courbes des pays comparés', 'Curves of the compared countries') + (p == null ? '' : '. ' +
+          tr('Écart de pension cumulée, ', 'Gap in cumulative pension, ') + shortName(main.items[state.a].c) + ' / ' + shortName(main.items[state.b].c) + COLON + plus0(p) + PCT);
+        cv.appendChild(document.createTextNode(txt));
+      }
     }
     europeLegend(lg);
     popLegend(C, lg);
@@ -845,6 +928,10 @@
     charts.forEach(function (C) { buildSvg(C); layout(C); });
     refresh(false);
     renderTable();
+    // Label widths are measured: place them again once the web fonts are in.
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () {
+      charts.forEach(function (C) { if (!C.anim) placeLabels(C, drawn(C)); });
+    });
 
     yearInput.addEventListener('input', function () { changeYear(parseInt(yearInput.value, 10)); });
     document.getElementById('yr-prev').addEventListener('click', function () { changeYear(state.annee - 1); });
