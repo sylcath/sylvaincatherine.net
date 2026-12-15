@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../livre.css?v=6">
+<link rel="stylesheet" href="../livre.css?v=7">
 <link rel="stylesheet" href="outils.css?v=16">
 </head>
 <body>
@@ -36,6 +36,7 @@
     </nav>
   </div>
 </header>
+<script src="../menu.js?v=1"></script>
 
 <main>
   <section class="tool-head">
@@ -45,7 +46,7 @@
         <a class="lang-switch" id="lang-switch" data-base="generosite.html" href="generosite.html" hreflang="fr" lang="fr">Français</a>
       </div>
       <h1>Pension generosity comparator</h1>
-      <p class="lede">Pension generosity is the product of two variables: the annual amount of pensions, relative to the country’s average net wage, and the number of years spent in retirement.</p>
+      <p class="lede">Pension generosity is the product of two variables: the annual amount of pensions, relative to the country’s average net full-time wage, and the number of years spent in retirement.</p>
       <p class="lede">In the chart below, the area of each rectangle is therefore the sum of pensions received over an average retirement, expressed in years of wages. Two countries on the same curve offer equally generous pensions once both criteria are taken into account.</p>
       <p class="lede">Hover over a country for details; click two countries to compare them.</p>
     </div>
@@ -133,7 +134,7 @@
 
       <h3>Pension level</h3>
       <ul>
-        <li><strong>Net pension / net wage</strong> = (P / S) × (p / s). P: expenditure on old-age, anticipated and partial old-age pensions (<code>spr_exp_pens</code>) divided by the number of old-age pension beneficiaries (<code>spr_pns_ben</code>). S: average gross wage per full-time-equivalent employee (<code>nama_10_fte</code>; OECD average annual wages for Iceland, the Netherlands, Norway, Switzerland and the United Kingdom). p: net old-age pensions as a % of gross (<code>spr_net_func</code>). s: net earnings as a % of gross, single worker without children at the average wage (<code>earn_nt_net</code>); Croatia before 2013: 2013 value; Cyprus: missing years interpolated.</li>
+        <li><strong>Net pension / net wage</strong> = (P / S) × (p / s). P: expenditure on old-age, anticipated and partial old-age pensions (<code>spr_exp_pens</code>) divided by the number of old-age pension beneficiaries (<code>spr_pns_ben</code>); Switzerland: AHV old-age pensions paid abroad are removed from the beneficiaries and the expenditure (number in December; December monthly sum × 12). S: average gross wage per full-time-equivalent employee (<code>nama_10_fte</code>; OECD average annual wages for Iceland, the Netherlands, Norway, Switzerland and the United Kingdom). p: net old-age pensions as a % of gross (<code>spr_net_func</code>). s: net earnings as a % of gross, single worker without children at the average wage (<code>earn_nt_net</code>); Croatia before 2013: 2013 value; Cyprus: missing years interpolated.</li>
         <li><strong>Aggregate replacement ratio</strong>: median individual gross pension of people aged 65-74 / median individual gross earnings of people aged 50-59 (<code>ilc_pnp3</code>).</li>
       </ul>
       <p>The United Kingdom is not covered after 2017 (2018 for the aggregate replacement ratio).</p>
@@ -156,9 +157,10 @@
         <li>OECD, <a href="https://data-explorer.oecd.org/vis?df%5Bds%5D=dsDisseminateFinalDMZ&amp;df%5Bid%5D=DSD_EARNINGS%40AV_AN_WAGE&amp;df%5Bag%5D=OECD.ELS.SAE" target="_blank" rel="noopener">average annual wages</a>.</li>
         <li>Eurostat: life tables (<a href="https://ec.europa.eu/eurostat/databrowser/view/demo_mlexpec/default/table?lang=en" target="_blank" rel="noopener"><code>demo_mlexpec</code></a>), pension expenditure (<a href="https://ec.europa.eu/eurostat/databrowser/view/spr_exp_pens/default/table?lang=en" target="_blank" rel="noopener"><code>spr_exp_pens</code></a>), beneficiaries (<a href="https://ec.europa.eu/eurostat/databrowser/view/spr_pns_ben/default/table?lang=en" target="_blank" rel="noopener"><code>spr_pns_ben</code></a>), net benefits (<a href="https://ec.europa.eu/eurostat/databrowser/view/spr_net_func/default/table?lang=en" target="_blank" rel="noopener"><code>spr_net_func</code></a>), net earnings (<a href="https://ec.europa.eu/eurostat/databrowser/view/earn_nt_net/default/table?lang=en" target="_blank" rel="noopener"><code>earn_nt_net</code></a>), average full-time-equivalent wage (<a href="https://ec.europa.eu/eurostat/databrowser/view/nama_10_fte/default/table?lang=en" target="_blank" rel="noopener"><code>nama_10_fte</code></a>), aggregate replacement ratio (<a href="https://ec.europa.eu/eurostat/databrowser/view/ilc_pnp3/default/table?lang=en" target="_blank" rel="noopener"><code>ilc_pnp3</code></a>), population (<a href="https://ec.europa.eu/eurostat/databrowser/view/demo_pjan/default/table?lang=en" target="_blank" rel="noopener"><code>demo_pjan</code></a>) and public debt (<a href="https://ec.europa.eu/eurostat/databrowser/view/gov_10dd_edpt1/default/table?lang=en" target="_blank" rel="noopener"><code>gov_10dd_edpt1</code></a>).</li>
         <li>S. Catherine (2026), <a href="../../files/Pensions_v3.pdf" target="_blank" rel="noopener"><i>Economic Slowdown, Pension Generosity, and the Intergenerational Distribution of Wealth</i></a>, Figure&nbsp;1A (ECB Household Finance and Consumption Survey): relative wealth of 70-85 year-olds.</li>
+        <li>Swiss Federal Social Insurance Office, <a href="https://www.bsv.admin.ch/de/statistik-ahv" target="_blank" rel="noopener">AHV statistics</a> (in German; file <code>AHV_Bez_RentSum_RentDurch_D.xlsx</code>): number and amount of old-age pensions paid abroad (Switzerland).</li>
         <li>IMF, <a href="https://www.imf.org/external/datamapper/GGXWDG_NGDP@WEO" target="_blank" rel="noopener">World Economic Outlook</a>: gross public debt (Norway, Switzerland, Iceland, United Kingdom).</li>
       </ul>
-      <p>Data extracted on 14&nbsp;December 2026. Author’s calculations.</p>
+      <p>Data extracted on 14 and 15&nbsp;December 2026. Author’s calculations.</p>
     </div></div>
   </section>
 </main>
@@ -183,7 +185,7 @@
   </div>
 </footer>
 
-<script src="donnees/generosite-retraites.js?v=12"></script>
-<script src="generosite.js?v=45"></script>
+<script src="donnees/generosite-retraites.js?v=13"></script>
+<script src="generosite.js?v=47"></script>
 </body>
 </html>

@@ -33,7 +33,8 @@
 
   var MEASURES = {
     n: { y: 'pension_nette_salaire_net', w: 'annees_salaire_n', short: tr('Pension nette / salaire net', 'Net pension / net wage'),
-         axis: tr('Pension nette moyenne / salaire net moyen', 'Average net pension / average net wage') },
+         axis: tr('Pension nette moyenne / salaire net à temps complet', 'Average net pension / average net full-time wage'),
+         axisNarrow: tr('Pension nette / salaire net à temps complet', 'Average net pension / average net full-time wage') },
     b: { y: 'taux_remplacement_agrege', w: 'annees_salaire_b', short: tr('Taux de remplacement agrégé', 'Aggregate replacement ratio'),
          axis: tr('Taux de remplacement agrégé', 'Aggregate replacement ratio') }
   };
@@ -305,7 +306,7 @@
     yTicks(C, xTicks(C, num0), 0.1, pct);
     axisFrame(C, g.narrow ? tr('Durée de la retraite (années)', 'Time in retirement (years)')
       : tr('Durée de la retraite : espérance de vie à l’âge effectif de sortie (années)', 'Time in retirement: life expectancy at the effective exit age (years)'),
-      MEASURES[state.mesure].axis);
+      (g.narrow && MEASURES[state.mesure].axisNarrow) || MEASURES[state.mesure].axis);
   }
 
   /* ---------------- Marks ---------------- */
