@@ -72,7 +72,6 @@
 
   // First chart: axes start at the origin so each country's rectangle is drawn whole.
   var DOMAIN = { x: [0, 30], xt: 5 };   // the vertical range, yDom, depends on the measure
-  var ISO_LEVELS = [2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22];
 
   var state = { annee: 2010, mesure: 'n', vary: 'dette', a: 'FR', b: 'EU' };
   var DATA = null, YEARS = [], COVID = [], EXCL = [];   // all years; Covid years; left out of the European average
@@ -157,7 +156,8 @@
     var g = { w: w, narrow: narrow };
     if (C.kind === 'main') {
       g.h = narrow ? Math.round(Math.max(380, w * 1.1)) : Math.round(Math.max(400, Math.min(640, w * 0.6)));
-      g.m = { t: 28, r: narrow ? 68 : 78, b: 48, l: narrow ? 58 : 64 };
+      // Right margin: the value written at the end of each compared country's curve (2 lines, 3 when narrow).
+      g.m = { t: 28, r: narrow ? (EN ? 76 : 68) : (EN ? 90 : 102), b: 48, l: narrow ? 58 : 64 };
       g.x0 = DOMAIN.x[0]; g.x1 = DOMAIN.x[1]; g.y0 = 0; g.y1 = yDom[state.mesure][1]; g.xt = DOMAIN.xt;
     } else {
       var v = VARS[state.vary], d = varDom[state.vary];
@@ -183,11 +183,6 @@
   }
 
   /* ---------------- Static layers ---------------- */
-  function rampColor(L) {
-    var t = Math.max(0, Math.min(1, (L - 2) / 20));
-    var a = [252, 252, 253], b = [214, 223, 235];
-    return 'rgb(' + a.map(function (v, i) { return Math.round(v + (b[i] - v) * t); }).join(',') + ')';
-  }
   function isoGeom(g, L) {
     var xa = Math.max(g.x0, L / g.y1), xb = Math.min(g.x1, g.y0 > 0 ? L / g.y0 : g.x1);
     if (xa >= g.x1 || xb <= g.x0 || xa >= xb) return null;
@@ -209,10 +204,7 @@
     var cp = el('clipPath', { id: clipId }, el('defs', null, svg));
     G.clipRect = el('rect', null, cp);
     G.plotBg = el('rect', { fill: '#fff' }, svg);
-    G.bands = el('g', { 'clip-path': 'url(#' + clipId + ')' }, svg);
     G.grid = el('g', null, svg);
-    G.iso = el('g', { 'clip-path': 'url(#' + clipId + ')', fill: 'none', stroke: '#aebccd', 'stroke-width': 1 }, svg);
-    G.isoLabels = el('g', null, svg);
     G.axes = el('g', null, svg);
     G.rects = el('g', { 'clip-path': 'url(#' + clipId + ')' }, svg);
     G.bubbles = el('g', null, svg);
@@ -226,6 +218,8 @@
       G.curveB = el('path', { fill: 'none', stroke: 'var(--c-b)', 'stroke-width': 2, 'stroke-dasharray': '6 4' }, G.rects);
       G.curveA = el('path', { fill: 'none', stroke: 'var(--c-a)', 'stroke-width': 2, 'stroke-dasharray': '6 4' }, G.rects);
       G.gap = el('g', { class: 'gap' }, svg);
+      G.labA = el('g', { class: 'curve-lab' }, svg);   // value at the end of each curve
+      G.labB = el('g', { class: 'curve-lab' }, svg);
     }
 
     points.forEach(function (c) {
@@ -268,7 +262,6 @@
     });
     G.overlay.setAttribute('x', 0); G.overlay.setAttribute('y', 0);
     G.overlay.setAttribute('width', g.w); G.overlay.setAttribute('height', g.h);
-    G.bands.textContent = ''; G.iso.textContent = ''; G.isoLabels.textContent = '';
     G.grid.textContent = ''; G.axes.textContent = '';
   }
   function xTicks(C, fmt) {
@@ -309,38 +302,10 @@
       axisFrame(C, g.narrow ? tr('Années de salaires', 'Years of wages') : tr('Pensions cumulées en années de salaires', 'Cumulative pensions in years of wages'), v.axis);
       return;
     }
-    // Equal-generosity bands and curves
-    ISO_LEVELS.forEach(function (L) {
-      var ig = isoGeom(g, L);
-      if (!ig) {
-        if (L <= g.x0 * g.y0) el('rect', { x: g.m.l, y: g.m.t, width: g.pw, height: g.ph, fill: rampColor(L) }, G.bands);
-        return;
-      }
-      var poly = [[g.sx(g.x0), g.sy(g.y1)]].concat(ig.pts, [[g.sx(g.x1), ig.pts[ig.pts.length - 1][1]], [g.sx(g.x1), g.sy(g.y1)]]);
-      el('path', { d: ptsToD(poly) + 'Z', fill: rampColor(L) }, G.bands);
-      var line = ig.pts.filter(function (p, i) {
-        var x = ig.xa + (ig.xb - ig.xa) * i / (ig.pts.length - 1);
-        var y = L / x; return y <= g.y1 + 1e-9 && y >= g.y0 - 1e-9;
-      });
-      el('path', { d: ptsToD(line) }, G.iso);
-      // Label where the curve leaves the plot: right edge, else top edge, else bottom edge.
-      var yr = L / g.x1, t;
-      if (yr >= g.y0 && yr <= g.y1) {
-        t = el('text', { class: 'iso-label', x: g.m.l + g.pw + 6, y: g.sy(yr), dy: '0.35em' }, G.isoLabels);
-      } else if (L / g.y1 >= g.x0 && L / g.y1 <= g.x1) {
-        t = el('text', { class: 'iso-label', x: g.sx(L / g.y1), y: g.m.t - 8, 'text-anchor': 'middle' }, G.isoLabels);
-      } else {
-        t = el('text', { class: 'iso-label', x: g.sx(L / g.y0) + 4, y: g.m.t + g.ph - 6 }, G.isoLabels);
-      }
-      t.textContent = L + NBSP + tr('ans', 'yrs');
-    });
     yTicks(C, xTicks(C, num0), 0.1, pct);
     axisFrame(C, g.narrow ? tr('Durée de la retraite (années)', 'Time in retirement (years)')
       : tr('Durée de la retraite : espérance de vie à l’âge effectif de sortie (années)', 'Time in retirement: life expectancy at the effective exit age (years)'),
       MEASURES[state.mesure].axis);
-    // Second vertical axis: the equal-generosity curves are labelled along the right edge.
-    el('text', { class: 'axis-title', 'text-anchor': 'middle', transform: 'translate(' + (g.w - 7) + ',' + (g.m.t + g.ph / 2) + ') rotate(-90)' }, G.axes)
-      .textContent = tr('Pensions cumulées en années de salaires', 'Cumulative pensions in years of wages');
   }
 
   /* ---------------- Marks ---------------- */
@@ -427,7 +392,9 @@
     rectFor(main.G.rectA, state.a);
     rectFor(main.G.rectB, state.b);
     rectFor(main.G.rectH, hoverCode && hoverCode !== state.a && hoverCode !== state.b ? hoverCode : null);
-    drawGap(curveFor(main.G.curveA, state.a), curveFor(main.G.curveB, state.b));
+    var kA = curveFor(main.G.curveA, state.a), kB = curveFor(main.G.curveB, state.b);
+    drawGap(kA, kB);
+    drawCurveLabels(kA, kB);
   }
   // The curve x * y = k through a bubble's current position; returns k (null if not drawn).
   function curveFor(path, code) {
@@ -442,6 +409,46 @@
     path.style.display = '';
     path.setAttribute('d', ptsToD(ig.pts));
     return k;
+  }
+  // Each curve leaves the plot through the right edge: its value, in years of wages, is written there.
+  function curveText(v) {
+    var unit = state.mesure === 'n' ? tr('salaire net', 'net wages') : tr('salaire brut', 'gross wages');
+    var n = num1(v), yrs = tr('années de', 'years of');
+    return main.geo.narrow ? [n, yrs, unit] : [n + ' ' + yrs, unit];
+  }
+  function drawCurveLabels(kA, kB) {
+    var G = main.G, g = main.geo, w = MEASURES[state.mesure].w, x1 = g.m.l + g.pw, items = [];
+    var lh = g.narrow ? 12.5 : 13.5, off = g.narrow ? 7 : 11;
+    [['a', kA, G.labA, state.a], ['b', kB, G.labB, state.b]].forEach(function (s) {
+      s[2].textContent = '';
+      var it = s[3] && main.items[s[3]];
+      if (s[1] == null || !it || !isNum(it.c[w])) return;
+      var y = g.sy(Math.max(g.y0, Math.min(g.y1, s[1] / g.x1)));
+      items.push({ key: s[0], g: s[2], y0: y, y: y, lines: curveText(it.c[w]) });
+    });
+    var hBlock = function (o) { return o.lines.length * lh; };
+    if (items.length === 2) {   // keep the two blocks apart
+      var gapMin = (hBlock(items[0]) + hBlock(items[1])) / 2 + 4;
+      var up = items[0].y <= items[1].y ? 0 : 1, lo = 1 - up;
+      if (items[lo].y - items[up].y < gapMin) {
+        var mid = (items[0].y + items[1].y) / 2;
+        items[up].y = mid - gapMin / 2; items[lo].y = mid + gapMin / 2;
+      }
+      // Stay inside the plot height, moving both blocks together.
+      var topLim = g.m.t + hBlock(items[up]) / 2, botLim = g.m.t + g.ph - hBlock(items[lo]) / 2;
+      var shift = Math.max(0, topLim - items[up].y) - Math.max(0, items[lo].y - botLim);
+      items[up].y += shift; items[lo].y += shift;
+    } else if (items.length === 1) {
+      var o1 = items[0], hh = hBlock(o1) / 2;
+      o1.y = Math.max(g.m.t + hh, Math.min(g.m.t + g.ph - hh, o1.y));
+    }
+    items.forEach(function (o) {
+      el('path', { d: 'M' + x1 + ',' + o.y0.toFixed(1) + 'L' + (x1 + off - 6) + ',' + o.y.toFixed(1) + 'h3', fill: 'none', stroke: 'var(--c-' + o.key + ')', 'stroke-width': 2 }, o.g);
+      var t = el('text', { class: 'curve-val' + (g.narrow ? ' narrow' : ''), x: x1 + off, y: (o.y - (o.lines.length - 1) * lh / 2).toFixed(1) }, o.g);
+      o.lines.forEach(function (line, i) {
+        el('tspan', { x: x1 + off, dy: i ? lh : '0.35em' }, t).textContent = line;
+      });
+    });
   }
   // Gap between the two curves, in % of country B's cumulative pension, rounded to the unit.
   function gapPct() {
@@ -775,10 +782,6 @@
     var lg = C.legend;
     lg.textContent = '';
     if (C.kind === 'main') {
-      var iso = legendItem(lg, null);
-      var isvg = el('svg', { width: 26, height: 12, 'aria-hidden': 'true' }, iso);
-      el('path', { d: 'M1,2 Q9,9 25,10', fill: 'none', stroke: '#aebccd', 'stroke-width': 1.5 }, isvg);
-      iso.appendChild(document.createTextNode(tr('Courbes d’égale générosité, en années de salaire', 'Equal-generosity curves, in years of wages')));
       var w = MEASURES[state.mesure].w;
       var sel = [['a', state.a], ['b', state.b]].filter(function (s) { var it = s[1] && main.items[s[1]]; return it && isNum(it.c[w]); });
       if (sel.length) {
@@ -789,7 +792,7 @@
         });
         var p = gapPct(), txt;
         if (sel.length === 1) txt = tr('Courbe d’égale générosité du pays comparé', 'Equal-generosity curve of the compared country');
-        else txt = tr('Courbes des pays comparés', 'Curves of the compared countries') + (p == null ? '' : '. ' +
+        else txt = tr('Courbes d’égale générosité des pays comparés', 'Equal-generosity curves of the compared countries') + (p == null ? '' : '. ' +
           tr('Écart de pension cumulée, ', 'Gap in cumulative pension, ') + shortName(main.items[state.a].c) + ' / ' + shortName(main.items[state.b].c) + COLON + plus0(p) + PCT);
         cv.appendChild(document.createTextNode(txt));
       }
