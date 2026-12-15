@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../../favicon-16.png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<title>Comparateur du niveau de générosité des pensions — Outils — Sylvain Catherine</title>
+<meta name="description" content="Combien d’années de salaire les systèmes de retraite européens versent-ils à leurs retraités ? Durée de la retraite, niveau des pensions, dette, dépenses de retraite et patrimoine relatif des seniors pour 31 pays, de 2010 à 2022.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Comparateur du niveau de générosité des pensions">
+<meta property="og:description" content="Durée de la retraite × niveau des pensions = années de salaire versées. Comparez 31 pays européens.">
+<meta property="og:url" content="https://sylvaincatherine.net/livre/outils/generosite.html">
+<link rel="alternate" hreflang="fr" href="https://sylvaincatherine.net/livre/outils/generosite.html">
+<link rel="alternate" hreflang="en" href="https://sylvaincatherine.net/livre/outils/generosite-en.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../livre.css?v=6">
+<link rel="stylesheet" href="outils.css?v=12">
+</head>
+<body>
+
+<header class="site">
+  <div class="masthead">
+    <a class="brand" href="../../index.html">Sylvain Catherine<img class="wlogo" src="../../images/wharton-logo.png" alt="The Wharton School, University of Pennsylvania"></a>
+    <nav class="main">
+      <a href="../index.html">Le livre</a>
+      <a href="../auteur.html">L’auteur</a>
+      <a href="../presse.html">Presse</a>
+      <a href="index.html" class="active">Outils</a>
+      <a href="../../index.html" lang="en">English site ↗</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="tool-head">
+    <div class="wrap">
+      <div class="head-row">
+        <p class="eyebrow">Outils d’analyse · Retraites en Europe</p>
+        <a class="lang-switch" id="lang-switch" data-base="generosite-en.html" href="generosite-en.html" hreflang="en" lang="en">English</a>
+      </div>
+      <h1>Comparateur du niveau de générosité des pensions</h1>
+      <p class="lede"><span class="formula">pension cumulée en années de salaire = durée de la retraite × pension&nbsp;/&nbsp;salaire</span>. Survolez un pays pour le détail&nbsp;; cliquez sur deux pays pour les comparer.</p>
+    </div>
+  </section>
+
+  <section class="tool" aria-label="Graphique interactif">
+    <div class="wrap">
+      <div class="controls">
+        <div class="ctl">
+          <label class="lbl" for="ctl-annee">Année</label>
+          <div class="year-ctl">
+            <button type="button" class="yr-step" id="yr-prev" aria-label="Année précédente">‹</button>
+            <input type="range" id="ctl-annee" min="2010" max="2022" step="1" value="2010">
+            <button type="button" class="yr-step" id="yr-next" aria-label="Année suivante">›</button>
+            <output id="annee-out" for="ctl-annee">2010</output>
+          </div>
+        </div>
+        <div class="ctl">
+          <span class="lbl" id="lbl-mesure">Niveau des pensions</span>
+          <div class="seg" role="group" aria-labelledby="lbl-mesure" id="ctl-mesure">
+            <button type="button" data-v="n" aria-pressed="true">Pension / salaire nets</button>
+            <button type="button" data-v="b" aria-pressed="false">Taux de remplacement agrégé</button>
+          </div>
+        </div>
+        <div class="ctl">
+          <span class="lbl" id="lbl-comparer">Comparer</span>
+          <div class="pair" role="group" aria-labelledby="lbl-comparer">
+            <span class="sel-wrap"><span class="swatch a" aria-hidden="true"></span><select class="sel" id="ctl-a" aria-label="Premier pays"></select></span>
+            <span class="vs">et</span>
+            <span class="sel-wrap"><span class="swatch b" aria-hidden="true"></span><select class="sel" id="ctl-b" aria-label="Second pays"></select></span>
+          </div>
+        </div>
+      </div>
+
+      <p class="covid-warn" id="covid-warn" role="note" hidden><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5 15 14.5H1z" fill="#f5a524"/><path d="M8 6v4" stroke="#0b0b0b" stroke-width="1.6" stroke-linecap="round"/><circle cx="8" cy="12.2" r=".9" fill="#0b0b0b"/></svg><span><strong>Année Covid.</strong> Espérance de vie et salaires perturbés par la pandémie.</span></p>
+
+      <figure class="chart-card">
+        <figcaption>
+          <p class="chart-title" id="chart-title">Durée et niveau des retraites en 2010</p>
+          <p class="chart-sub" id="chart-sub"></p>
+        </figcaption>
+        <svg class="chart-svg" id="chart" role="img" aria-labelledby="chart-title chart-sub"></svg>
+        <div class="legend"></div>
+        <div class="tip" role="status" aria-live="polite"></div>
+      </figure>
+
+      <figure class="chart-card">
+        <div class="card-head">
+          <figcaption>
+            <p class="chart-title" id="chart2-title">Pensions cumulées et dette publique en 2010</p>
+            <p class="chart-sub" id="chart2-sub"></p>
+          </figcaption>
+          <div class="ctl">
+            <label class="lbl" for="ctl-var">Axe vertical</label>
+            <select class="sel" id="ctl-var">
+              <option value="dette">Dette publique / PIB</option>
+              <option value="depenses">Dépenses de retraite / PIB</option>
+              <option value="vardette25">Variation de la dette, 2005-2025</option>
+              <option value="patrimoine">Patrimoine relatif des 70-85 ans</option>
+            </select>
+          </div>
+        </div>
+        <svg class="chart-svg" id="chart2" role="img" aria-labelledby="chart2-title chart2-sub"></svg>
+        <div class="legend"></div>
+        <div class="tip" role="status" aria-live="polite"></div>
+      </figure>
+
+      <details class="data">
+        <summary id="data-sum">Tableau des données (31&nbsp;pays)</summary>
+        <div class="inner">
+          <p class="dl-links">Télécharger&nbsp;: <a href="donnees/generosite-retraites.csv" download>CSV</a> · <a href="donnees/generosite-retraites.json" download>JSON</a> (toutes les années)</p>
+          <div class="tscroll" id="data-table"></div>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section class="method" id="methode">
+    <div class="wrap"><div class="prose" style="max-width:78ch">
+      <h2>Méthode et sources</h2>
+      <p>Années 2010 à 2022. Pension cumulée en années de salaire = durée de la retraite × niveau des pensions.</p>
+
+      <h3>Durée de la retraite</h3>
+      <p>Âge effectif de sortie du marché du travail (OCDE, actifs de 40&nbsp;ans et plus), moyenne des années A−2 à A+2, par sexe. Durée = espérance de vie restante à cet âge dans les tables de mortalité d’Eurostat de l’année A, avec interpolation linéaire entre âges entiers&nbsp;; moyenne simple des hommes et des femmes.</p>
+
+      <h3>Niveau des pensions</h3>
+      <ul>
+        <li><strong>Pension nette / salaire net</strong>&nbsp;= (P / S) × (p / s). P&nbsp;: dépenses de pensions de vieillesse, anticipées et partielles (<code>spr_exp_pens</code>) divisées par le nombre de bénéficiaires d’une pension de vieillesse (<code>spr_pns_ben</code>). S&nbsp;: salaire brut moyen par salarié en équivalent temps plein (<code>nama_10_fte</code>&nbsp;; salaires annuels moyens de l’OCDE pour l’Islande, les Pays-Bas, la Norvège, la Suisse et le Royaume-Uni). p&nbsp;: pension de vieillesse nette en % de la brute (<code>spr_net_func</code>). s&nbsp;: salaire net en % du brut, célibataire sans enfant au salaire moyen (<code>earn_nt_net</code>)&nbsp;; Croatie avant 2013&nbsp;: valeur de 2013&nbsp;; Chypre&nbsp;: années manquantes interpolées.</li>
+        <li><strong>Taux de remplacement agrégé</strong>&nbsp;: pension individuelle brute médiane des 65-74&nbsp;ans / revenu d’activité individuel brut médian des 50-59&nbsp;ans (<code>ilc_pnp3</code>).</li>
+      </ul>
+      <p>Le Royaume-Uni n’est plus couvert après 2017 (2018 pour le taux de remplacement agrégé).</p>
+
+      <h3>Moyenne européenne</h3>
+      <p>Moyenne des pays pondérée par la population de l’année, hors Royaume-Uni, calculée séparément pour chaque variable&nbsp;; ses années de salaire sont le produit de sa durée et de son niveau.</p>
+
+      <h3>Autres variables</h3>
+      <ul>
+        <li><strong>Population</strong> au 1<sup>er</sup>&nbsp;janvier (<code>demo_pjan</code>).</li>
+        <li><strong>Dette publique</strong> brute au sens de Maastricht, % du PIB (<code>gov_10dd_edpt1</code>)&nbsp;; FMI pour la Norvège, la Suisse, l’Islande et le Royaume-Uni. Variation 2005-2025 en points de PIB.</li>
+        <li><strong>Dépenses publiques de retraite</strong>&nbsp;: prestations en espèces de vieillesse et de survivants, % du PIB (OCDE, SOCX)&nbsp;; 2021 pour 2022&nbsp;; Chypre et Malte&nbsp;: pensions de vieillesse, anticipées, partielles et de survivants de <code>spr_exp_pens</code>.</li>
+        <li><strong>Patrimoine relatif des 70-85&nbsp;ans</strong>&nbsp;: patrimoine net moyen par adulte des 70-85&nbsp;ans / celui des 26-59&nbsp;ans, vagues 2021 et 2023 de l’enquête HFCS regroupées&nbsp;; patrimoine net du ménage (<code>DN3001</code>) divisé par le nombre de personnes de référence et de conjoints présents. Valeurs de la figure&nbsp;1A de Catherine (2026)&nbsp;; 20&nbsp;pays&nbsp;; même valeur pour toutes les années.</li>
+      </ul>
+
+      <h3>Sources</h3>
+      <ul class="src">
+        <li>OCDE, <a href="https://data-explorer.oecd.org/vis?df%5Bds%5D=dsDisseminateFinalDMZ&amp;df%5Bid%5D=DSD_PAG%40DF_PAG&amp;df%5Bag%5D=OECD.ELS.SPD" target="_blank" rel="noopener">Panorama des pensions</a>&nbsp;: âge effectif de sortie du marché du travail.</li>
+        <li>OCDE, <a href="https://data-explorer.oecd.org/vis?df%5Bds%5D=dsDisseminateFinalDMZ&amp;df%5Bid%5D=DSD_SOCX_AGG%40DF_SOCX_AGG&amp;df%5Bag%5D=OECD.ELS.SPD" target="_blank" rel="noopener">base des dépenses sociales (SOCX)</a>&nbsp;: dépenses publiques de retraite.</li>
+        <li>OCDE, <a href="https://data-explorer.oecd.org/vis?df%5Bds%5D=dsDisseminateFinalDMZ&amp;df%5Bid%5D=DSD_EARNINGS%40AV_AN_WAGE&amp;df%5Bag%5D=OECD.ELS.SAE" target="_blank" rel="noopener">salaires annuels moyens</a>.</li>
+        <li>Eurostat&nbsp;: tables de mortalité (<a href="https://ec.europa.eu/eurostat/databrowser/view/demo_mlexpec/default/table?lang=fr" target="_blank" rel="noopener"><code>demo_mlexpec</code></a>), dépenses de pensions (<a href="https://ec.europa.eu/eurostat/databrowser/view/spr_exp_pens/default/table?lang=fr" target="_blank" rel="noopener"><code>spr_exp_pens</code></a>), bénéficiaires (<a href="https://ec.europa.eu/eurostat/databrowser/view/spr_pns_ben/default/table?lang=fr" target="_blank" rel="noopener"><code>spr_pns_ben</code></a>), prestations nettes (<a href="https://ec.europa.eu/eurostat/databrowser/view/spr_net_func/default/table?lang=fr" target="_blank" rel="noopener"><code>spr_net_func</code></a>), salaire net (<a href="https://ec.europa.eu/eurostat/databrowser/view/earn_nt_net/default/table?lang=fr" target="_blank" rel="noopener"><code>earn_nt_net</code></a>), salaire moyen en équivalent temps plein (<a href="https://ec.europa.eu/eurostat/databrowser/view/nama_10_fte/default/table?lang=fr" target="_blank" rel="noopener"><code>nama_10_fte</code></a>), taux de remplacement agrégé (<a href="https://ec.europa.eu/eurostat/databrowser/view/ilc_pnp3/default/table?lang=fr" target="_blank" rel="noopener"><code>ilc_pnp3</code></a>), population (<a href="https://ec.europa.eu/eurostat/databrowser/view/demo_pjan/default/table?lang=fr" target="_blank" rel="noopener"><code>demo_pjan</code></a>) et dette publique (<a href="https://ec.europa.eu/eurostat/databrowser/view/gov_10dd_edpt1/default/table?lang=fr" target="_blank" rel="noopener"><code>gov_10dd_edpt1</code></a>).</li>
+        <li>S.&nbsp;Catherine (2026), <a href="../../files/Pensions_v3.pdf" target="_blank" rel="noopener"><i>Economic Slowdown, Pension Generosity, and the Intergenerational Distribution of Wealth</i></a>, figure&nbsp;1A (BCE, enquête HFCS)&nbsp;: patrimoine relatif des 70-85&nbsp;ans.</li>
+        <li>FMI, <a href="https://www.imf.org/external/datamapper/GGXWDG_NGDP@WEO" target="_blank" rel="noopener">World Economic Outlook</a>&nbsp;: dette publique brute (Norvège, Suisse, Islande, Royaume-Uni).</li>
+      </ul>
+      <p>Données extraites le 14&nbsp;décembre 2026. Calculs de l’auteur.</p>
+    </div></div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="f-grid">
+      <div>
+        <h4>Sylvain Catherine</h4>
+        <p>Professeur de finance, The Wharton School, Université de Pennsylvanie.</p>
+      </div>
+      <div class="f-links">
+        <span class="lbl">Le livre</span>
+        <a href="../index.html">Le livre</a>
+        <a href="../auteur.html">L’auteur</a>
+        <a href="../presse.html">Presse</a>
+        <a href="index.html">Outils</a>
+        <a href="../../index.html" lang="en">Site principal (EN)</a>
+      </div>
+    </div>
+    <div class="colophon">© 2026 Sylvain Catherine</div>
+  </div>
+</footer>
+
+<script src="donnees/generosite-retraites.js?v=12"></script>
+<script src="generosite.js?v=35"></script>
+</body>
+</html>
