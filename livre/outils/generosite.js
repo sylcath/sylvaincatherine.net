@@ -71,7 +71,7 @@
   function popFmt(v) { return num1(v / 1e6) + NBSP + tr('M hab.', 'M'); }
 
   // First chart: axes start at the origin so each country's rectangle is drawn whole.
-  var DOMAIN = { x: [0, 30], y: [0, 0.8], xt: 5 };
+  var DOMAIN = { x: [0, 30], xt: 5 };   // the vertical range, yDom, depends on the measure
   var ISO_LEVELS = [2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22];
 
   var state = { annee: 2010, mesure: 'n', vary: 'dette', a: 'FR', b: 'EU' };
@@ -80,7 +80,7 @@
   var countries = [], byCode = {};
   var europe = null;   // population-weighted European average, drawn as a fixed-size marker
   var points = [];     // what the charts draw: the countries, then Europe
-  var popMax = 1, wDom = [0, 30], varDom = {};   // fixed across years, so positions and sizes compare
+  var popMax = 1, wDom = [0, 30], yDom = {}, varDom = {};   // fixed across years, so positions and sizes compare
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function el(tag, attrs, parent) {
@@ -158,7 +158,7 @@
     if (C.kind === 'main') {
       g.h = narrow ? Math.round(Math.max(380, w * 1.1)) : Math.round(Math.max(400, Math.min(640, w * 0.6)));
       g.m = { t: 28, r: narrow ? 68 : 78, b: 48, l: narrow ? 58 : 64 };
-      g.x0 = DOMAIN.x[0]; g.x1 = DOMAIN.x[1]; g.y0 = DOMAIN.y[0]; g.y1 = DOMAIN.y[1]; g.xt = DOMAIN.xt;
+      g.x0 = DOMAIN.x[0]; g.x1 = DOMAIN.x[1]; g.y0 = 0; g.y1 = yDom[state.mesure][1]; g.xt = DOMAIN.xt;
     } else {
       var v = VARS[state.vary], d = varDom[state.vary];
       g.h = narrow ? Math.round(Math.max(360, w * 1.0)) : Math.round(Math.max(380, Math.min(560, w * 0.52)));
@@ -805,18 +805,22 @@
     return [Math.floor(lo / step) * step, Math.ceil(hi / step) * step];
   }
   function computeScales() {
-    var pops = [], ws = [], vs = {};
+    var pops = [], ws = [], ys = {}, vs = {};
+    Object.keys(MEASURES).forEach(function (m) { ys[m] = []; });
     Object.keys(VARS).forEach(function (k) { vs[k] = []; });
     YEARS.forEach(function (y) {
       var d = DATA.annees[y];
       d.pays.forEach(function (c) { if (isNum(c.population)) pops.push(c.population); });
       d.pays.concat([d.europe]).forEach(function (c) {
         ['annees_salaire_n', 'annees_salaire_b'].forEach(function (k) { if (isNum(c[k])) ws.push(c[k]); });
+        Object.keys(MEASURES).forEach(function (m) { var y = c[MEASURES[m].y]; if (isNum(y)) ys[m].push(y); });
         Object.keys(VARS).forEach(function (k) { var x = c[VARS[k].key]; if (isNum(x)) vs[k].push(x); });
       });
     });
     popMax = Math.max.apply(null, pops);
     wDom = niceDomain(ws, 2, false);
+    // Main chart: from 0 to the highest value of any year, in steps of 10 %.
+    Object.keys(MEASURES).forEach(function (m) { yDom[m] = niceDomain(ys[m], 0.1, true); });
     Object.keys(VARS).forEach(function (k) { varDom[k] = niceDomain(vs[k], VARS[k].step, true); });
   }
 
@@ -846,7 +850,7 @@
     document.getElementById('yr-prev').addEventListener('click', function () { changeYear(state.annee - 1); });
     document.getElementById('yr-next').addEventListener('click', function () { changeYear(state.annee + 1); });
     segInit('ctl-mesure', 'mesure', function () {
-      main.G.ytitle.textContent = MEASURES[state.mesure].axis;
+      layout(main);   // each measure has its own vertical range
       refresh(true);
     });
     selVar.addEventListener('change', function () {
