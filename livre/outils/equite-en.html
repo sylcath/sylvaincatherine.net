@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../../favicon-16.png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<title>Comparing pension-system parameters across generations — Tools — Sylvain Catherine</title>
+<meta name="description" content="What each French generation pays into the pension system and what it receives, generations born 1940 to 2000: career length, contribution rate, time in retirement and replacement rate, from the Conseil d’orientation des retraites.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Comparing pension-system parameters across generations">
+<meta property="og:description" content="Career length × contribution rate, time in retirement × replacement rate: French generations born 1940 to 2000 and their pension system.">
+<meta property="og:url" content="https://sylvaincatherine.net/livre/outils/equite-en.html">
+<link rel="alternate" hreflang="fr" href="https://sylvaincatherine.net/livre/outils/equite.html">
+<link rel="alternate" hreflang="en" href="https://sylvaincatherine.net/livre/outils/equite-en.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../livre.css?v=7">
+<link rel="stylesheet" href="outils.css?v=20">
+</head>
+<body>
+
+<header class="site">
+  <div class="masthead">
+    <a class="brand" href="../../index.html">Sylvain Catherine<img class="wlogo" src="../../images/wharton-logo.png" alt="The Wharton School, University of Pennsylvania"></a>
+    <nav class="main">
+      <a href="../index.html" hreflang="fr">The book</a>
+      <a href="../auteur.html" hreflang="fr">Author</a>
+      <a href="../presse.html" hreflang="fr">Press</a>
+      <a href="index.html" class="active" hreflang="fr">Tools</a>
+      <a href="../../index.html">Main site ↗</a>
+    </nav>
+  </div>
+</header>
+<script src="../menu.js?v=1"></script>
+
+<main>
+  <section class="tool-head">
+    <div class="wrap">
+      <div class="head-row">
+        <p class="eyebrow">Analysis tools · Pensions in France</p>
+        <a class="lang-switch" id="lang-switch" data-base="equite.html" href="equite.html" hreflang="fr" lang="fr">Français</a>
+      </div>
+      <h1>Comparing pension-system parameters across generations</h1>
+      <p class="lede">In its annual report, France’s pension advisory council (Conseil d’orientation des retraites, COR) publishes four indicators, observed or projected by generation: career length and the contribution rate, which measure what each generation pays in, and time in retirement and the replacement rate, which measure what it gets back.</p>
+      <p class="lede">Both rates are those of the COR’s case type no.&nbsp;2: a non-managerial private-sector employee with a full career, whose final wage is about three quarters of the average wage, retiring with a full pension. The two durations, by contrast, are averages over the whole generation.</p>
+      <p class="lede">The chart sets the benefits received against the contributions paid. Contributions are the product of the average contribution rate and career length. Benefits are the product of the replacement rate and the average number of years in retirement.</p>
+      <p class="lede">For future years, the COR’s projections assume unchanged legislation, which implies a deficit (as the COR defines it). The hatched part shows the share of pensions that the system’s projected resources do not cover.</p>
+      <p class="lede">The “Balancing the system” menu shows what the two blocks would become if that deficit were closed each year with one of the three levers studied by the COR: higher contributions, a later retirement age or lower pensions.</p>
+      <p class="lede">Drag the slider, or press Play to run through the generations born from 1940 to 2000.</p>
+    </div>
+  </section>
+
+  <section class="tool" aria-label="Interactive chart">
+    <div class="wrap">
+      <div class="controls">
+        <div class="ctl">
+          <label class="lbl" for="ctl-gen">Generation</label>
+          <div class="year-ctl gen">
+            <button type="button" class="yr-step" id="gen-prev" aria-label="Previous generation">‹</button>
+            <input type="range" id="ctl-gen" min="1940" max="2000" step="1" value="1940">
+            <button type="button" class="yr-step" id="gen-next" aria-label="Next generation">›</button>
+            <output id="gen-out" for="ctl-gen">1940</output>
+          </div>
+        </div>
+        <div class="ctl">
+          <span class="lbl" aria-hidden="true">Animation</span>
+          <button type="button" class="play-btn" id="ctl-play" aria-pressed="false">
+            <svg class="ico-play" width="12" height="14" viewBox="0 0 12 14" aria-hidden="true"><path d="M1 1 11 7 1 13Z" fill="currentColor"/></svg>
+            <svg class="ico-pause" width="12" height="14" viewBox="0 0 12 14" aria-hidden="true" style="display:none"><path d="M1 1h3.5v12H1zM7.5 1H11v12H7.5z" fill="currentColor"/></svg>
+            <span class="lbl-play">Play</span>
+          </button>
+        </div>
+        <div class="ctl">
+          <label class="lbl" for="ctl-scen">Balancing the system</label>
+          <select class="sel" id="ctl-scen"></select>
+        </div>
+        <div class="ctl">
+          <label class="lbl" for="ctl-ref">Compare with generation</label>
+          <select class="sel" id="ctl-ref"></select>
+        </div>
+      </div>
+
+      <figure class="chart-card">
+        <figcaption>
+          <p class="chart-title"><span id="chart-title">Generation 1940</span><span class="proj-badge" id="proj-badge" hidden>COR projection</span></p>
+          <p class="chart-sub" id="chart-sub"></p>
+        </figcaption>
+        <svg class="chart-svg eq-svg" id="chart" role="img"></svg>
+      </figure>
+
+
+      <details class="data">
+        <summary>Data table (61&nbsp;generations)</summary>
+        <div class="inner">
+          <p class="dl-links">Download: <a href="donnees/equite-generations.csv" download>CSV</a> · <a href="donnees/equite-generations.json" download>JSON</a> (French variable names)</p>
+          <div class="tscroll" id="data-table"></div>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section class="method" id="methode">
+    <div class="wrap"><div class="prose" style="max-width:78ch">
+      <h2>Method and sources</h2>
+      <p>Generations born from 1940 to 2000. All values come from the COR annual report of June 2026, baseline scenario (Insee central demographic assumptions, hourly labour productivity growth of 0.7% a year from 2040, unemployment rate of 7% from 2040). Generations born in 1964 or later retire from 2026 onwards: their values are projections.</p>
+
+      <h3>Contributions</h3>
+      <ul>
+        <li><strong>Career length</strong> (figure&nbsp;3.2): average insurance period validated across all schemes, by generation, residents in France and abroad. The 1941 value, missing from the COR file, is interpolated between 1940 and 1942.</li>
+        <li><strong>Contribution rate</strong> (figure&nbsp;3.1): average rate over the whole career, basic scheme (Cnav) and mandatory supplementary scheme (Agirc-Arrco), employee and employer shares, for the COR’s typical non-managerial private-sector employee.</li>
+      </ul>
+
+      <h3>Pensions</h3>
+      <ul>
+        <li><strong>Time in retirement</strong> (figure&nbsp;3.6): average length of retirement by generation, own-right retirees living in France, central mortality scenario.</li>
+        <li><strong>Gross replacement rate</strong>: the COR publishes a net replacement rate (figure&nbsp;3.3): net pension at award over the average of the last 12 net wages, typical non-managerial private-sector employee (COR case no.&nbsp;2), full-rate retirement with no reduction or bonus, excluding the Agirc-Arrco solidarity coefficient. To express it against the gross wage, like the contribution rate, it is multiplied by the wage’s net-to-gross ratio and divided by the pension’s net-to-gross ratio, taken in the year before retirement for the wage and in the year of retirement (age 62) for the pension: gross pension / gross wage = (net pension / net wage) × (net wage / gross wage) / (net pension / gross pension). The wage ratio is the one in figure&nbsp;1 of the book (average non-managerial wage; employee contributions, CSG and CRDS; IPP rate schedules), available from 1950 to 2020 and held at its 2020 level after that. The pension ratio is that of the average pension of retirees living in France (COR, supplementary data file), available from 2009 and held at its 2009 level before that. Moving to gross lowers the rate by about 15&nbsp;%, almost uniformly across generations.</li>
+        <li><strong>Unfunded share</strong> (figure&nbsp;2.13): each year, the share of pension spending not covered by resources, i.e. (spending − resources) / spending, baseline scenario, EPR convention (in line with current legislation). Only projected years, from 2026, are counted; observed years and years of surplus count as zero. The share reaches 1.4% in 2030, 8.5% in 2050 and 15.6% in 2070, the last projection year, and is held at that level afterwards. Each generation is assumed to draw its pension from age 62 for its time in retirement: the hatched depth follows the unfunded share year by year.</li>
+      </ul>
+
+      <h3>Balancing the system</h3>
+      <p>For each year up to 2070, the COR computes the level each of the three levers, used alone, would need to reach for resources to cover spending (figure&nbsp;2.24, baseline scenario). The tool applies the gap between that level and the level projected under current law, from 2026 on; the 2070 level is held afterwards.</p>
+      <ul>
+        <li><strong>Higher contributions</strong>: the balancing overall contribution rate exceeds the projected rate by 1.4% in 2030, 4.5% in 2040 and 18.5% in 2070. Each generation’s contribution rate is raised in the same proportion for each year of its career after 2025.</li>
+        <li><strong>Later retirement</strong>: the balancing average effective retirement age exceeds the projected age by 0.3 years in 2030, 0.8 years in 2040 and 3.0 years in 2070. Each generation works this extra time in the year it retires (age 62), at the same contribution rate, and its retirement is shortened by as much.</li>
+        <li><strong>Lower pensions</strong>: the balancing average pension of retirees relative to wages is below the projected level by 1.7% in 2030, 4.6% in 2040 and 16.3% in 2070. Each generation’s pension is cut in the same proportion for each year of its retirement.</li>
+      </ul>
+      <p>The levers apply to the system as a whole; spreading them generation by generation is the author’s approximation, which ignores, for example, the bonus a later departure would earn.</p>
+
+      <h3>Reading the areas</h3>
+      <p>Each area is a length of time multiplied by a rate, expressed in years of wages. Both rates are expressed against gross wages. They still do not refer to the same wage: the contribution rate applies to wages over the whole career, the replacement rate to the wage at the end of the career, which is usually higher.</p>
+
+      <h3>Sources</h3>
+      <ul class="src">
+        <li>Conseil d’orientation des retraites, <a href="https://www.cor-retraites.fr/" target="_blank" rel="noopener"><i>Évolutions et perspectives des retraites en France</i>, annual report, June 2026</a>, figures&nbsp;2.13 and 2.24 (part&nbsp;2) and figures&nbsp;3.1, 3.2, 3.3 and 3.6 (part&nbsp;3), and the accompanying data file. COR sources: Drees, Trajectoire model; Insee, population projections 2026-2070; SG-COR calculations.</li>
+        <li>Net-to-gross ratio of pensions: COR, supplementary data file of the June 2025 annual report, average gross and net pension of retirees living in France.</li>
+        <li>Net-to-gross ratio of wages: Sylvain Catherine, <i>Retraites. Réconcilier les générations</i>, PUF, figure&nbsp;1 (Insee, average net wage; IPP, social contribution schedules).</li>
+      </ul>
+      <p>Author’s calculations.</p>
+    </div></div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="f-grid">
+      <div>
+        <h4>Sylvain Catherine</h4>
+        <p>Associate Professor of Finance, The Wharton School, University of Pennsylvania.</p>
+      </div>
+      <div class="f-links">
+        <span class="lbl">The book</span>
+        <a href="../index.html" hreflang="fr">The book (in French)</a>
+        <a href="../auteur.html" hreflang="fr">Author</a>
+        <a href="../presse.html" hreflang="fr">Press</a>
+        <a href="index.html" hreflang="fr">Tools</a>
+        <a href="../../index.html">Main site</a>
+      </div>
+    </div>
+    <div class="colophon">© 2026 Sylvain Catherine</div>
+  </div>
+</footer>
+
+<script src="donnees/equite-generations.js?v=7"></script>
+<script src="equite.js?v=12"></script>
+</body>
+</html>

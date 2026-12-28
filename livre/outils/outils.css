@@ -145,6 +145,39 @@ table.data-t tfoot th,table.data-t tfoot td{font-weight:600;color:var(--ink);bor
 .tool-card.soon{border-style:dashed;background:transparent;}
 .tool-card.soon:hover{box-shadow:none;border-color:var(--line);}
 
+/* ---------- Tool 2: équité entre générations (equite.html) ---------- */
+.play-btn{
+  font:inherit;font-size:14px;font-weight:600;display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 16px 0 12px;
+  border:1px solid var(--accent);border-radius:3px;background:var(--accent);color:#fff;cursor:pointer;
+}
+.play-btn:hover{background:var(--accent-soft);border-color:var(--accent-soft);}
+.play-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+.play-btn svg{display:block;}
+.year-ctl.gen input[type=range]{width:260px;}
+.proj-badge{display:inline-block;vertical-align:middle;margin-left:8px;font-family:"Inter",sans-serif;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#7a5a00;background:#fff3d1;border:1px solid #f2d58a;border-radius:2px;padding:2px 7px;}
+.proj-badge[hidden]{display:none;}
+.eq-svg .grid{stroke:var(--grid);stroke-width:1;}
+.eq-svg .axis-line{stroke:var(--axis);stroke-width:1;}
+.eq-svg .tick-t{font-size:12px;fill:var(--text-2);font-variant-numeric:tabular-nums;}
+.eq-svg .axis-title{font-size:12.5px;fill:var(--text-2);font-weight:500;}
+.eq-svg .panel-title{font-size:15px;font-weight:600;}
+.eq-svg .panel-formula{font-size:12.5px;font-weight:400;fill:var(--text-2);}
+.eq-svg .ref-rect{fill:none;stroke:#7d838c;stroke-width:1.5;stroke-dasharray:5 4;}
+.eq-svg .ref-lab{font-size:11px;font-weight:600;fill:#7d838c;font-variant-numeric:tabular-nums;}
+.eq-svg .dim-lab{font-size:12.5px;font-weight:600;font-variant-numeric:tabular-nums;}
+.eq-svg .dim-lab,.eq-svg .ref-lab{paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round;}
+.eq-svg .ref-lab.on-block{stroke:none;}
+.eq-svg .dim-lab.in-block{stroke:none;}
+.eq-svg .area-big{font-family:"Fraunces",Georgia,serif;font-size:24px;font-weight:600;fill:var(--ink);font-variant-numeric:tabular-nums;}
+.eq-svg .area-big.small{font-family:"Inter",sans-serif;font-size:12.5px;}
+.eq-svg .area-sub{font-size:11.5px;fill:var(--text-2);}
+.eq-svg text{font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;}
+.timeline-head{margin:0 4px 4px;font-size:13.5px;color:var(--text-2);}
+table.data-t tr.proj td{color:var(--text-2);}
+.t-note{font-size:12.5px;color:var(--text-2);margin:8px 0 0;}
+.t-cap{caption-side:top;text-align:left;font-weight:600;font-size:13.5px;padding:0 0 8px;}
+@media(max-width:560px){.year-ctl.gen input[type=range]{width:150px;}}
+
 @media(max-width:560px){
   .tool-head{padding:40px 0 20px;}
   .chart-card{padding:14px 6px 10px;}
