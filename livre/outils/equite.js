@@ -492,4 +492,7 @@
     }, 120);
   });
   document.addEventListener('visibilitychange', function () { if (document.hidden) pause(); });
+  // the demo video beside the introduction (French page) plays on its own, except for readers who ask for reduced motion
+  var demo = document.querySelector('.pj-video video');
+  if (demo && reduceMotion) { demo.removeAttribute('autoplay'); demo.pause(); }
 })();
