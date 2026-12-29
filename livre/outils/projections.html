@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../../favicon-16.png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<title>Rétrospective des hypothèses du COR — Outils — Sylvain Catherine</title>
+<meta name="description" content="Croissance, productivité, chômage, fécondité et solde migratoire : les projections de chaque rapport du Conseil d’orientation des retraites depuis 2001, comparées aux valeurs observées.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Rétrospective des hypothèses du COR">
+<meta property="og:description" content="Les hypothèses économiques et démographiques des rapports du COR depuis 2001, comparées aux valeurs observées.">
+<meta property="og:url" content="https://sylvaincatherine.net/livre/outils/projections.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../livre.css?v=7">
+<link rel="stylesheet" href="outils.css?v=24">
+</head>
+<body>
+
+<header class="site">
+  <div class="masthead">
+    <a class="brand" href="../../index.html">Sylvain Catherine<img class="wlogo" src="../../images/wharton-logo.png" alt="The Wharton School, University of Pennsylvania"></a>
+    <nav class="main">
+      <a href="../index.html">Le livre</a>
+      <a href="../auteur.html">L’auteur</a>
+      <a href="../presse.html">Presse</a>
+      <a href="index.html" class="active">Outils</a>
+      <a href="../../index.html" lang="en">English site ↗</a>
+    </nav>
+  </div>
+</header>
+<script src="../menu.js?v=1"></script>
+
+<main>
+  <section class="tool-head">
+    <div class="wrap">
+      <p class="eyebrow">Outils d’analyse · Retraites en France</p>
+      <h1>Rétrospective des hypothèses du COR</h1>
+      <div class="pj-intro">
+        <div>
+        <p class="lede">Depuis 2001, les projections financières du Conseil d’orientation des retraites (COR) reposent sur des hypothèses de croissance, de productivité du travail, de chômage, de fécondité et de solde migratoire.</p>
+        <p class="lede">Pour chaque indicateur, le graphique compare la série observée à l’hypothèse centrale de chacun des 21&nbsp;rapports, jusqu’en 2050. Les rapports successifs aux hypothèses identiques sont regroupés. En niveau, le PIB et la productivité montrent l’écart cumulé entre projections et réalisations. Choisissez un rapport pour afficher la fourchette de ses scénarios.</p>
+        </div>
+        <figure class="pj-video">
+          <video controls muted playsinline preload="none" poster="media/projections-cor.jpg" aria-label="L’outil en 30 secondes, vidéo sans son">
+            <source src="media/projections-cor.mp4" type="video/mp4">
+          </video>
+          <figcaption>L’outil en 30 secondes (vidéo sans son)</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="tool" aria-label="Graphique interactif">
+    <div class="wrap">
+      <div class="controls">
+        <div class="ctl">
+          <label class="lbl" for="ctl-ind">Indicateur</label>
+          <select class="sel" id="ctl-ind"></select>
+        </div>
+        <div class="ctl" id="ctl-mes-box">
+          <label class="lbl" for="ctl-mes">Mesure</label>
+          <select class="sel" id="ctl-mes">
+            <option value="taux">Taux de croissance annuel</option>
+            <option value="niveau">Niveau (base 100 en 2000)</option>
+          </select>
+        </div>
+      </div>
+
+      <figure class="chart-card" id="chart-card">
+        <figcaption>
+          <p class="chart-title" id="chart-title"></p>
+          <p class="chart-sub" id="chart-sub"></p>
+        </figcaption>
+        <svg class="chart-svg pj-svg" id="chart" role="img"></svg>
+        <div class="legend pj-legend">
+          <span class="item"><svg width="26" height="10" aria-hidden="true"><line x1="1" y1="5" x2="25" y2="5" stroke="#181A1D" stroke-width="2.5"/></svg>Observé</span>
+          <span class="item" id="leg-prov"><svg width="26" height="10" aria-hidden="true"><line x1="1" y1="5" x2="25" y2="5" stroke="#181A1D" stroke-width="2" stroke-dasharray="4 3"/></svg>Provisoire</span>
+          <span class="item"><svg width="34" height="10" aria-hidden="true"><defs><linearGradient id="leg-grad"><stop offset="0" stop-color="#e8691f"/><stop offset=".5" stop-color="#9f6d70"/><stop offset="1" stop-color="#1757ac"/></linearGradient></defs><rect x="1" y="3.75" width="32" height="2.5" rx="1" fill="url(#leg-grad)"/></svg>Projection centrale des rapports</span>
+          <span class="item"><svg width="26" height="10" aria-hidden="true"><rect id="leg-band" x="1" y="0" width="24" height="10" fill="#1757ac" fill-opacity=".18"/></svg>Fourchette des scénarios du rapport choisi</span>
+        </div>
+        <p class="t-note pj-note" id="chart-note" hidden></p>
+        <div class="rep-box">
+          <p class="rep-lbl" id="rep-lbl">Date du rapport&nbsp;:</p>
+          <div class="rep-legend" id="rep-legend" role="group" aria-labelledby="rep-lbl"></div>
+        </div>
+      </figure>
+
+      <details class="data">
+        <summary id="data-sum">Tableau des données</summary>
+        <div class="inner">
+          <p class="dl-links">Les fichiers contiennent les projections jusqu’à l’horizon de chaque rapport&nbsp;: <a href="donnees/projections-cor.csv" download>CSV</a> · <a href="donnees/projections-cor.json" download>JSON</a></p>
+          <div class="tscroll" id="data-table"></div>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section class="method" id="methode">
+    <div class="wrap"><div class="prose" style="max-width:78ch">
+      <h2>Méthode et sources</h2>
+
+      <h3>Valeurs observées</h3>
+      <p>Croissance du PIB en volume, productivité horaire du travail, taux de chômage au sens du BIT, indicateur conjoncturel de fécondité et solde migratoire&nbsp;: séries de l’Insee reprises par le COR dans son rapport annuel de juin 2026. Les dernières valeurs de la fécondité (2024-2025) et du solde migratoire (2023-2025) sont provisoires.</p>
+
+      <h3>Projections</h3>
+      <p>Les 21&nbsp;rapports du COR qui contiennent des projections, de décembre 2001 à juin 2026. Chaque projection commence l’année de publication du rapport.</p>
+      <ul>
+        <li><strong>Projection centrale</strong>&nbsp;: le scénario de référence ou de base, quand le rapport en désigne un (2001 à novembre 2007, 2024 à 2026). Sinon, le scénario du milieu une fois les scénarios classés par leur valeur de long terme (scénario&nbsp;B en 2010-2015, scénario 1,5&nbsp;% en 2016), ou la moyenne des deux scénarios du milieu quand il y en a quatre (2017-2023). Les variantes ne servent jamais de projection centrale. Pour la fécondité et le solde migratoire, c’est le scénario central de l’Insee retenu par le COR.</li>
+        <li><strong>Fourchette des scénarios</strong>&nbsp;: valeurs minimale et maximale, année par année, sur l’ensemble des scénarios et variantes du rapport. Ce n’est pas un intervalle de confiance statistique&nbsp;: le COR n’associe pas de probabilité à ses scénarios.</li>
+        <li><strong>Rapports de 2001 à 2012</strong>&nbsp;: quand le rapport ne donne qu’une cible («&nbsp;4,5&nbsp;% à partir de 2015&nbsp;»), la valeur est tracée à partir de l’année indiquée. Quand il donne des valeurs à plusieurs dates, elles sont reliées par des droites.</li>
+        <li><strong>Croissance du PIB</strong>&nbsp;: au-delà du court terme, les rapports ne publient que des moyennes par période (5 à 30&nbsp;ans), tracées en paliers. À partir de 2012, les premières années reprennent la prévision du gouvernement retenue par le COR. Le rapport de juin 2014 ne publie que cette prévision, celui de novembre 2007 aucune projection de PIB.</li>
+        <li><strong>Productivité du travail</strong>&nbsp;: par tête en 2001, horaire à partir de 2014&nbsp;; les rapports de 2010 et 2012 indiquent que les deux évoluent au même rythme. Le rapport de novembre 2007 ne la projette qu’à partir de 2013.</li>
+        <li><strong>Novembre 2017</strong>&nbsp;: pour le PIB (au-delà du court terme) et la productivité, le rapport ne publie que deux variantes&nbsp;: la fourchette n’a pas de projection centrale.</li>
+        <li><strong>Rapports regroupés</strong>&nbsp;: des rapports successifs aux hypothèses identiques sont tracés par une seule courbe («&nbsp;Rapports de 2012-2021&nbsp;»).</li>
+      </ul>
+      <p>Le champ géographique est celui de chaque rapport&nbsp;; il n’est pas harmonisé.</p>
+
+      <h3>PIB et productivité en niveau</h3>
+      <ul>
+        <li><strong>Niveau observé</strong>&nbsp;: indice base 100 en 2000, calculé à partir des taux de croissance observés.</li>
+        <li><strong>Niveau projeté</strong>&nbsp;: les taux de croissance de chaque rapport sont chaînés à partir du niveau observé l’année précédant le rapport. Une moyenne par période est appliquée à chaque année de la période.</li>
+        <li><strong>Fourchette</strong>&nbsp;: chaque scénario est chaîné séparément, puis on retient le minimum et le maximum année par année.</li>
+      </ul>
+
+      <h3>Sources</h3>
+      <ul class="src">
+        <li>Conseil d’orientation des retraites, <a href="https://www.cor-retraites.fr/documents/rapports-du-cor" target="_blank" rel="noopener">rapports</a> de décembre 2001, mars 2006, janvier et novembre 2007, avril 2010, décembre 2012, novembre 2017 et novembre 2019, et rapports annuels de 2014 à 2026.</li>
+        <li>Valeurs observées&nbsp;: COR, rapport annuel de juin 2026, d’après l’Insee.</li>
+      </ul>
+      <p>Calculs de l’auteur.</p>
+    </div></div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="f-grid">
+      <div>
+        <h4>Sylvain Catherine</h4>
+        <p>Professeur de finance, The Wharton School, Université de Pennsylvanie.</p>
+      </div>
+      <div class="f-links">
+        <span class="lbl">Le livre</span>
+        <a href="../index.html">Le livre</a>
+        <a href="../auteur.html">L’auteur</a>
+        <a href="../presse.html">Presse</a>
+        <a href="index.html">Outils</a>
+        <a href="../../index.html" lang="en">Site principal (EN)</a>
+      </div>
+    </div>
+    <div class="colophon">© 2026 Sylvain Catherine</div>
+  </div>
+</footer>
+
+<script src="donnees/projections-cor.js?v=7"></script>
+<script src="projections.js?v=9"></script>
+</body>
+</html>
