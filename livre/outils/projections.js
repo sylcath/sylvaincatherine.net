@@ -431,4 +431,8 @@
   var rt = null;
   window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(draw, 120); });
   buildLegend(); draw(); renderTable();
+
+  // the demo video beside the introduction plays on its own, except for readers who ask for reduced motion
+  var demo = document.querySelector('.pj-video video');
+  if (demo && window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) { demo.removeAttribute('autoplay'); demo.pause(); }
 })();

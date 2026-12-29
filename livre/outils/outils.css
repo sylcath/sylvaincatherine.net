@@ -207,7 +207,6 @@ table.data-t tr.proj td{color:var(--text-2);}
 .pj-intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:40px;align-items:start;}
 .pj-video{margin:4px 0 0;}
 .pj-video video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#fff;border:1px solid var(--line);border-radius:3px;}
-.pj-video figcaption{margin-top:8px;font-size:13px;color:var(--text-2);}
 @media(max-width:860px){.pj-intro{grid-template-columns:1fr;gap:24px;}}
 .pj-legend{margin-top:10px;}
 .pj-legend .item[hidden]{display:none;}
