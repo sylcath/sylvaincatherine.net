@@ -4,6 +4,7 @@
    Les deux blocs sont tracés à la même échelle ; curseur de génération, lecture / pause, génération de référence.
    Menu « Équilibrer le système » : législation actuelle (part des pensions non financée, hachurée) ou l’un des
    trois leviers du COR (hausse des cotisations, report de l’âge, baisse des pensions), chacun utilisé seul.
+   Toutes les grandeurs portent sur le cas type n° 2 du COR (âges de début, de départ et de fin de retraite).
    Bilingue : la langue est celle de <html lang> (equite.html en français, equite-en.html en anglais).
    Données : donnees/equite-generations.js (construites par outils/equite/build_equite.py, COR juin 2026). */
 (function () {
@@ -24,6 +25,13 @@
   function yrs(v) { return num1(v) + NBSP + (Math.abs(v) < 2 ? tr('an', 'years') : tr('ans', 'years')); }   // French: singular below 2
   function ySal(v) { return num1(v) + NBSP + tr('années de salaire', 'years of wages'); }
   function ySalN(v) { return num1(v) + NBSP + (Math.abs(v) < 2 ? tr('année de salaire', 'years of wages') : tr('années de salaire', 'years of wages')); }
+  var nf2 = new Intl.NumberFormat(LOC, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  function age(a) {                     // "62 ans et 3 mois" / "62 years 3 months"
+    var y = Math.floor(a + 1e-6), m = Math.round((a - y) * 12);
+    if (m === 12) { y += 1; m = 0; }
+    return EN ? y + (m ? ' years ' + m + (m === 1 ? ' month' : ' months') : '')
+      : y + NBSP + 'ans' + (m ? ' et ' + m + NBSP + 'mois' : '');
+  }
 
   var rows = D.generations;
   var byGen = {};
@@ -345,8 +353,10 @@
   function setTitles() {
     var r = byGen[state.g], t = totals(r, state.scen);
     title.textContent = tr('Génération ', 'Generation ') + state.g;
-    sub.textContent = tr('Surfaces en années de salaire. Taux : cas type de salarié non-cadre du privé. ',
-      'Areas in years of wages. Rates: typical non-managerial private-sector employee. ') + scenNote(r) +
+    sub.textContent = tr('Surfaces en années de salaire. Salarié non-cadre du privé (cas type du COR), au travail de ',
+      'Areas in years of wages. Non-managerial private-sector employee (COR case type), working from age ') +
+      age(r.age_debut) + tr(' à ', ' to ') + age(r.age_depart + t.da) +
+      tr(', à la retraite jusqu’à ', ', retired until ') + age(r.age_fin) + '. ' + scenNote(r) +
       (state.ref && state.ref !== state.g ? ' ' + tr('Pointillés : génération ', 'Dashed: generation ') + state.ref + '.' : '');
     badge.hidden = !r.projection;
     var scName = SCEN[SCEN_IDS.indexOf(state.scen)].name;
@@ -437,7 +447,8 @@
   // ---------- Data table (follows the scenario) ----------
   function table() {
     var sc = state.scen;
-    var head = [tr('Génération', 'Generation'), tr('Durée de carrière (ans)', 'Career length (years)'), tr('Taux de cotisation moyen', 'Average contribution rate'),
+    var head = [tr('Génération', 'Generation'), tr('Âge de début de carrière', 'Age at career start'), tr('Âge de départ', 'Age at retirement'),
+      tr('Durée de carrière (ans)', 'Career length (years)'), tr('Taux de cotisation moyen', 'Average contribution rate'),
       tr('Cotisations (années de salaire)', 'Contributions (years of wages)'), tr('Durée de retraite (ans)', 'Time in retirement (years)')];
     if (sc === 'loi') head.push(tr('Taux de remplacement net (COR)', 'Net replacement rate (COR)'));
     head.push(sc === 'pen' ? tr('Taux de remplacement brut moyen', 'Average gross replacement rate') : tr('Taux de remplacement brut', 'Gross replacement rate'),
@@ -450,7 +461,8 @@
       head.map(function (s) { return '<th>' + s + '</th>'; }).join('') + '</tr></thead><tbody>';
     rows.forEach(function (r) {
       var t = totals(r, sc), c = [];
-      c.push(r.generation + (r.projection ? '<sup>p</sup>' : ''), num1(t.lc), pct1(t.ac / t.lc), num1(t.ac), num1(t.lp));
+      c.push(r.generation + (r.projection ? '<sup>p</sup>' : ''), nf2.format(r.age_debut), nf2.format(r.age_depart + t.da),
+        num1(t.lc), pct1(t.ac / t.lc), num1(t.ac), num1(t.lp));
       if (sc === 'loi') c.push(pct1(r.taux_remplacement_net));
       c.push(pct1(t.ap / t.lp), num1(t.ap));
       if (sc === 'loi') c.push(num1(r.annees_non_financees), pct1(r.part_non_financee));
