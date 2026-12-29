@@ -46,11 +46,9 @@
         <a class="lang-switch" id="lang-switch" data-base="equite-en.html" href="equite-en.html" hreflang="en" lang="en">English</a>
       </div>
       <h1>Comparateur de paramètres du système de retraite entre générations</h1>
-      <p class="lede">L’outil suit, génération après génération, un même assuré défini par le Conseil d’orientation des retraites (COR)&nbsp;: le cas type n°&nbsp;2, un salarié non-cadre du secteur privé dont le salaire de fin de carrière vaut environ les trois quarts du salaire moyen. Il travaille sans interruption, part dès qu’il a droit au taux plein et vit jusqu’à l’espérance de vie moyenne de sa génération.</p>
-      <p class="lede">Quatre grandeurs résument sa retraite&nbsp;: la durée de sa carrière et son taux de cotisation, qui mesurent l’effort contributif, la durée de sa retraite et son taux de remplacement, qui mesurent ce que la retraite rapporte. Les deux taux sont publiés par le COR. Les deux durées découlent de l’âge auquel il commence à travailler, publié par le COR, de son âge de départ, déduit de la législation, et de l’espérance de vie de sa génération.</p>
-      <p class="lede">Le graphique illustre le montant des prestations reçues au regard des cotisations payées. Les cotisations sont le produit du taux de cotisation moyen et de la durée de carrière. Les prestations sont le produit du taux de remplacement et du nombre d’années de retraite.</p>
-      <p class="lede">Pour les années futures, les projections du COR sont à législation constante, ce qui implique un déficit (tel que défini par le COR). La partie hachurée représente la part des pensions que les ressources projetées du système ne couvrent pas.</p>
-      <p class="lede">Le menu «&nbsp;Équilibrer le système&nbsp;» montre ce que deviendraient les deux blocs si ce déficit était comblé chaque année par l’un des trois leviers étudiés par le COR&nbsp;: une hausse des cotisations, un report de l’âge de départ ou une baisse des pensions.</p>
+      <p class="lede">L’outil suit, génération après génération, un même assuré type défini par le Conseil d’orientation des retraites (COR)&nbsp;: un salarié non-cadre du secteur privé, qui travaille sans interruption et part dès qu’il a droit au taux plein.</p>
+      <p class="lede">Le graphique illustre le montant des prestations reçues au regard des cotisations payées, en années de salaire. Les cotisations sont le produit du taux de cotisation moyen et de la durée de carrière. Les prestations sont le produit du taux de remplacement et du nombre d’années de retraite.</p>
+      <p class="lede">Les projections du COR sont à législation constante, ce qui implique un déficit (tel que défini par le COR). La partie hachurée représente la part des pensions que les ressources projetées du système ne couvrent pas. Le menu «&nbsp;Équilibrer le système&nbsp;» montre l’effet des trois leviers qui permettraient de le combler&nbsp;: une hausse des cotisations, un report de l’âge de départ ou une baisse des pensions.</p>
       <p class="lede">Faites glisser le curseur, ou appuyez sur Lecture pour faire défiler les générations nées de 1940 à 2000.</p>
     </div>
   </section>
@@ -87,7 +85,7 @@
 
       <figure class="chart-card">
         <figcaption>
-          <p class="chart-title"><span id="chart-title">Génération 1940</span><span class="proj-badge" id="proj-badge" hidden>Projection du COR</span></p>
+          <p class="chart-title"><span id="chart-title">Génération 1940&nbsp;: Salarié non-cadre du privé (cas type du COR)</span><span class="proj-badge" id="proj-badge" hidden>Projection du COR</span></p>
           <p class="chart-sub" id="chart-sub"></p>
         </figcaption>
         <svg class="chart-svg eq-svg" id="chart" role="img"></svg>
@@ -107,40 +105,40 @@
   <section class="method" id="methode">
     <div class="wrap"><div class="prose" style="max-width:78ch">
       <h2>Méthode et sources</h2>
-      <p>Générations nées de 1940 à 2000. Les données viennent du rapport annuel du COR de juin 2026, scénario de référence (hypothèses démographiques centrales de l’Insee, gains de productivité horaire du travail de 0,7&nbsp;% par an à partir de 2040, taux de chômage de 7&nbsp;% à partir de 2040). Toutes portent sur le cas type n°&nbsp;2 du COR&nbsp;: salarié non-cadre du secteur privé, carrière complète sans interruption, départ au taux plein. Les générations nées en 1964 et après partent à la retraite à partir de 2026&nbsp;: leurs valeurs sont des projections.</p>
+      <p>Générations nées de 1940 à 2000, cas type n°&nbsp;2 du COR&nbsp;: salarié non-cadre du secteur privé, carrière complète sans interruption, départ au taux plein. Les données viennent du rapport annuel du COR de juin 2026, scénario de référence (productivité horaire +0,7&nbsp;% par an et chômage de 7&nbsp;% à partir de 2040). Les générations nées en 1964 et après partent à partir de 2026&nbsp;: leurs valeurs sont des projections.</p>
 
-      <h3>Carrière et retraite du cas type</h3>
+      <h3>Âges du cas type</h3>
       <ul>
-        <li><strong>Âge de début de carrière</strong> (annexe méthodologique, figure&nbsp;A2.2)&nbsp;: 18&nbsp;ans et 3&nbsp;mois jusqu’à la génération 1953, puis de plus en plus tard, jusqu’à 22&nbsp;ans et 6&nbsp;mois à partir de la génération 1974. Le COR s’arrête à la génération 1990, dont l’âge est maintenu ensuite.</li>
-        <li><strong>Âge de départ</strong>&nbsp;: premier âge auquel le cas type a droit au taux plein au titre de sa durée d’assurance, comme le suppose le COR pour calculer son taux de remplacement. C’est le plus tardif de deux âges&nbsp;: celui où il atteint la durée d’assurance requise, et l’âge minimal qui lui est ouvert, soit l’âge légal, soit l’âge de la retraite anticipée pour carrière longue s’il y a droit. Les règles sont celles de la législation, y compris la suspension de la réforme de 2023 par la loi de financement de la sécurité sociale pour 2026 (COR, tableaux&nbsp;1.4 et 1.5, pour les générations 1960 et suivantes). Comme dans les calculs du COR, le cas type est né un 1er&nbsp;janvier. Quand sa première année de travail est incomplète, il y valide un trimestre de plus que les trimestres travaillés, les trimestres étant validés selon le salaire perçu. Ce calcul retrouve le seul âge que publie le COR pour ce cas type&nbsp;: 62&nbsp;ans pour la génération 1964 (tableau&nbsp;3.3). L’âge de départ est de 60&nbsp;ans pour les générations 1940 à 1956 (60&nbsp;ans et 9&nbsp;mois pour la génération 1952), puis passe à 60&nbsp;ans et 9&nbsp;mois pour la génération 1960, 62&nbsp;ans pour la génération 1964, 64&nbsp;ans et 3&nbsp;mois pour la génération 1970 et 65&nbsp;ans et 3&nbsp;mois à partir de la génération 1974.</li>
-        <li><strong>Fin de la retraite</strong> (figure&nbsp;3.6, données complémentaires)&nbsp;: 60&nbsp;ans plus l’espérance de vie à 60&nbsp;ans de la génération, ensemble de la population, scénario central de mortalité. Elle passe de 85,5&nbsp;ans pour la génération 1940 à 90,6&nbsp;ans pour la génération 2000.</li>
+        <li><strong>Début de carrière</strong> (figure&nbsp;A2.2)&nbsp;: 18&nbsp;ans et 3&nbsp;mois pour la génération 1940, 22&nbsp;ans et 6&nbsp;mois à partir de la génération 1974.</li>
+        <li><strong>Départ</strong>&nbsp;: premier âge auquel il a droit au taux plein selon la législation (durée d’assurance requise, âge légal, retraite anticipée pour carrière longue, suspension de la réforme de 2023). 60&nbsp;ans pour la génération 1940, 62&nbsp;ans pour la génération 1964, seul âge que publie le COR pour ce cas type (tableau&nbsp;3.3), et 65&nbsp;ans et 3&nbsp;mois à partir de la génération 1974.</li>
+        <li><strong>Fin de la retraite</strong> (figure&nbsp;3.6)&nbsp;: 60&nbsp;ans plus l’espérance de vie à 60&nbsp;ans de la génération, de 85,5&nbsp;ans (génération 1940) à 90,6&nbsp;ans (génération 2000).</li>
       </ul>
 
       <h3>Cotisations</h3>
       <ul>
-        <li><strong>Durée de carrière</strong>&nbsp;: de l’âge de début de carrière à l’âge de départ, soit 41,25 à 42,75&nbsp;ans selon les générations.</li>
-        <li><strong>Taux de cotisation</strong> (figure&nbsp;3.1)&nbsp;: taux moyen sur l’ensemble de la carrière, Cnav et Agirc-Arrco, parts salariale et patronale, pour le cas type de salarié non-cadre du secteur privé.</li>
+        <li><strong>Durée de carrière</strong>&nbsp;: du début de carrière au départ.</li>
+        <li><strong>Taux de cotisation</strong> (figure&nbsp;3.1)&nbsp;: taux moyen sur la carrière, Cnav et Agirc-Arrco, parts salariale et patronale.</li>
       </ul>
 
       <h3>Pensions</h3>
       <ul>
-        <li><strong>Durée de retraite</strong>&nbsp;: de l’âge de départ à la fin de la retraite, soit 25,5&nbsp;ans pour la génération 1940, 23,0&nbsp;ans pour la génération 1974, la plus faible, et 25,3&nbsp;ans pour la génération 2000.</li>
-        <li><strong>Taux de remplacement brut</strong>&nbsp;: le COR publie un taux de remplacement net (figure&nbsp;3.3)&nbsp;: pension nette à la liquidation rapportée à la moyenne des 12&nbsp;derniers salaires nets, cas type de salarié non-cadre du secteur privé (cas type n°&nbsp;2), départ au taux plein sans décote ni surcote, hors coefficient de solidarité de l’Agirc-Arrco. Pour le rapporter au salaire brut, comme le taux de cotisation, on le multiplie par le rapport net/brut du salaire et on le divise par le rapport net/brut de la pension, pris l’année qui précède le départ pour le salaire et l’année du départ pour la pension&nbsp;: pension brute / salaire brut = (pension nette / salaire net) × (salaire net / salaire brut) / (pension nette / pension brute). Le rapport net/brut du salaire est celui du graphique&nbsp;1 du livre (salaire moyen d’un non-cadre, cotisations salariales, CSG et CRDS, barèmes de l’IPP), disponible de 1950 à 2020 et prolongé au niveau de 2020 ensuite. Le rapport net/brut de la pension est celui de la pension moyenne des retraités résidant en France (COR, fichier de données complémentaires), disponible à partir de 2009 et prolongé au niveau de 2009 avant. Le passage au brut réduit le taux d’environ 15&nbsp;%, de façon presque uniforme entre générations.</li>
-        <li><strong>Part non financée</strong> (figure&nbsp;2.13)&nbsp;: chaque année, part des dépenses de retraite que les ressources ne couvrent pas, soit (dépenses − ressources) / dépenses, scénario de référence, convention EPR (conforme à la législation). Seules les années projetées, à partir de 2026, sont prises en compte&nbsp;; les années observées et les années d’excédent comptent pour zéro. La part atteint 1,4&nbsp;% en 2030, 8,5&nbsp;% en 2050 et 15,6&nbsp;% en 2070, dernière année de projection, valeur maintenue ensuite. Chaque génération perçoit sa pension de son âge de départ à la fin de sa retraite&nbsp;: la hauteur hachurée suit, année après année, la part non financée.</li>
+        <li><strong>Durée de retraite</strong>&nbsp;: du départ à la fin de la retraite.</li>
+        <li><strong>Taux de remplacement brut</strong>&nbsp;: taux de remplacement net publié par le COR (figure&nbsp;3.3&nbsp;: pension nette à la liquidation sur la moyenne des 12&nbsp;derniers salaires nets), converti en brut avec les rapports net/brut du salaire et de la pension. La conversion réduit le taux d’environ 15&nbsp;%, de façon presque uniforme entre générations.</li>
+        <li><strong>Part non financée</strong> (figure&nbsp;2.13)&nbsp;: chaque année, (dépenses − ressources) / dépenses, pour les seules années projetées. Elle atteint 1,4&nbsp;% en 2030, 8,5&nbsp;% en 2050 et 15,6&nbsp;% en 2070, valeur maintenue ensuite. La hauteur hachurée suit cette part au fil de la retraite de chaque génération.</li>
       </ul>
 
       <h3>Équilibrer le système</h3>
-      <p>Le COR calcule, pour chaque année jusqu’en 2070, le niveau que devrait atteindre chacun des trois leviers, utilisé seul, pour que les ressources couvrent les dépenses (figure&nbsp;2.24, scénario de référence). L’outil applique l’écart entre ce niveau et celui projeté à législation inchangée, à partir de 2026&nbsp;; le niveau de 2070 est maintenu ensuite.</p>
+      <p>Le COR calcule, pour chaque année jusqu’en 2070, le niveau que devrait atteindre chaque levier, utilisé seul, pour équilibrer le système (figure&nbsp;2.24). L’outil applique l’écart avec le niveau projeté à législation inchangée, à partir de 2026&nbsp;:</p>
       <ul>
-        <li><strong>Hausse des cotisations</strong>&nbsp;: le taux de prélèvement global équilibrant dépasse le taux projeté de 1,4&nbsp;% en 2030, 4,5&nbsp;% en 2040 et 18,5&nbsp;% en 2070. Le taux de cotisation de chaque génération est relevé dans la même proportion pour chacune de ses années de carrière postérieures à 2025.</li>
-        <li><strong>Report de l’âge de départ</strong>&nbsp;: l’âge effectif moyen de départ équilibrant dépasse l’âge projeté de 0,3&nbsp;an en 2030, 0,8&nbsp;an en 2040 et 3,0&nbsp;ans en 2070. Chaque génération travaille ce supplément l’année de son départ, au même taux de cotisation, et sa retraite est raccourcie d’autant.</li>
-        <li><strong>Baisse des pensions</strong>&nbsp;: la pension moyenne relative des retraités équilibrante est inférieure à la pension projetée de 1,7&nbsp;% en 2030, 4,6&nbsp;% en 2040 et 16,3&nbsp;% en 2070. La pension de chaque génération est réduite dans la même proportion pour chacune de ses années de retraite.</li>
+        <li><strong>Hausse des cotisations</strong>&nbsp;: taux relevé de 1,4&nbsp;% en 2030, 4,5&nbsp;% en 2040 et 18,5&nbsp;% en 2070 (en proportion), pour les années de carrière postérieures à 2025.</li>
+        <li><strong>Report de l’âge de départ</strong>&nbsp;: +0,3&nbsp;an en 2030, +0,8&nbsp;an en 2040 et +3,0&nbsp;ans en 2070. Chaque génération travaille ce supplément au moment de son départ, et sa retraite est raccourcie d’autant.</li>
+        <li><strong>Baisse des pensions</strong>&nbsp;: −1,7&nbsp;% en 2030, −4,6&nbsp;% en 2040 et −16,3&nbsp;% en 2070, appliquée à chaque année de retraite.</li>
       </ul>
-      <p>Les leviers sont ceux de l’ensemble du système&nbsp;; leur traduction génération par génération est une approximation de l’auteur, qui ne tient pas compte, par exemple, de la surcote qu’apporterait un départ plus tardif.</p>
+      <p>Ces leviers valent pour l’ensemble du système&nbsp;; leur traduction par génération est une approximation de l’auteur.</p>
 
       <h3>Lecture des surfaces</h3>
-      <p>Chaque surface est le produit d’une durée et d’un taux, exprimée en années de salaire. Les deux taux sont rapportés au salaire brut. Ils ne portent pas pour autant sur le même salaire&nbsp;: le taux de cotisation porte sur le salaire de toute la carrière, le taux de remplacement sur le salaire de fin de carrière, généralement plus élevé.</p>
-      <p>Les durées sont celles du cas type, et non les durées moyennes de carrière et de retraite que le COR publie pour l’ensemble de chaque génération (figures&nbsp;3.2 et 3.6). Le taux de remplacement du COR suppose en effet une carrière complète et un départ au taux plein&nbsp;: il ne vaut pas pour une carrière moyenne, plus courte de 2 à 6,5&nbsp;ans selon les générations. Le cas type n’est donc pas l’assuré moyen de sa génération, mais un même parcours que l’on peut comparer d’une génération à l’autre.</p>
+      <p>Les deux taux sont rapportés au salaire brut, mais pas au même salaire&nbsp;: le taux de cotisation porte sur le salaire de toute la carrière, le taux de remplacement sur le salaire de fin de carrière, généralement plus élevé.</p>
+      <p>Le cas type n’est pas l’assuré moyen de sa génération&nbsp;: le taux de remplacement du COR suppose une carrière complète, plus longue que la carrière moyenne. C’est en revanche un même parcours, que l’on peut comparer d’une génération à l’autre.</p>
 
       <h3>Sources</h3>
       <ul class="src">
@@ -175,6 +173,6 @@
 </footer>
 
 <script src="donnees/equite-generations.js?v=8"></script>
-<script src="equite.js?v=13"></script>
+<script src="equite.js?v=14"></script>
 </body>
 </html>

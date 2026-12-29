@@ -352,9 +352,10 @@
   }
   function setTitles() {
     var r = byGen[state.g], t = totals(r, state.scen);
-    title.textContent = tr('Génération ', 'Generation ') + state.g;
-    sub.textContent = tr('Surfaces en années de salaire. Salarié non-cadre du privé (cas type du COR), au travail de ',
-      'Areas in years of wages. Non-managerial private-sector employee (COR case type), working from age ') +
+    title.textContent = tr('Génération ', 'Generation ') + state.g +
+      tr('\u00a0: Salarié non-cadre du privé (cas type du COR)', ': Non-managerial private-sector employee (COR case type)');
+    sub.textContent = tr('Surfaces en années de salaire. Au travail de ',
+      'Areas in years of wages. Working from age ') +
       age(r.age_debut) + tr(' à ', ' to ') + age(r.age_depart + t.da) +
       tr(', à la retraite jusqu’à ', ', retired until ') + age(r.age_fin) + '. ' + scenNote(r) +
       (state.ref && state.ref !== state.g ? ' ' + tr('Pointillés : génération ', 'Dashed: generation ') + state.ref + '.' : '');

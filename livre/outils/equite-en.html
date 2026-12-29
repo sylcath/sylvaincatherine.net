@@ -46,11 +46,9 @@
         <a class="lang-switch" id="lang-switch" data-base="equite.html" href="equite.html" hreflang="fr" lang="fr">Français</a>
       </div>
       <h1>Comparing pension-system parameters across generations</h1>
-      <p class="lede">The tool follows, generation after generation, one and the same worker defined by France’s pension advisory council (Conseil d’orientation des retraites, COR): its case type no.&nbsp;2, a non-managerial private-sector employee whose final wage is about three quarters of the average wage. This worker never stops working, retires as soon as a full pension is available, and lives to the average life expectancy of their generation.</p>
-      <p class="lede">Four figures sum up their retirement: career length and contribution rate, which measure what they pay in, and time in retirement and replacement rate, which measure what they get back. Both rates are published by the COR. Both durations follow from the age at which they start working, published by the COR, their retirement age, derived from the law, and their generation’s life expectancy.</p>
-      <p class="lede">The chart sets the benefits received against the contributions paid. Contributions are the product of the average contribution rate and career length. Benefits are the product of the replacement rate and the number of years in retirement.</p>
-      <p class="lede">For future years, the COR’s projections assume unchanged legislation, which implies a deficit (as the COR defines it). The hatched part shows the share of pensions that the system’s projected resources do not cover.</p>
-      <p class="lede">The “Balancing the system” menu shows what the two blocks would become if that deficit were closed each year with one of the three levers studied by the COR: higher contributions, a later retirement age or lower pensions.</p>
+      <p class="lede">The tool follows, generation after generation, one and the same typical worker defined by France’s pension advisory council (Conseil d’orientation des retraites, COR): a non-managerial private-sector employee who never stops working and retires as soon as a full pension is available.</p>
+      <p class="lede">The chart sets the benefits received against the contributions paid, in years of wages. Contributions are the product of the average contribution rate and career length. Benefits are the product of the replacement rate and the number of years in retirement.</p>
+      <p class="lede">The COR’s projections assume unchanged legislation, which implies a deficit (as the COR defines it). The hatched part shows the share of pensions that the system’s projected resources do not cover. The “Balancing the system” menu shows the effect of the three levers that could close it: higher contributions, a later retirement age or lower pensions.</p>
       <p class="lede">Drag the slider, or press Play to run through the generations born from 1940 to 2000.</p>
     </div>
   </section>
@@ -87,7 +85,7 @@
 
       <figure class="chart-card">
         <figcaption>
-          <p class="chart-title"><span id="chart-title">Generation 1940</span><span class="proj-badge" id="proj-badge" hidden>COR projection</span></p>
+          <p class="chart-title"><span id="chart-title">Generation 1940: Non-managerial private-sector employee (COR case type)</span><span class="proj-badge" id="proj-badge" hidden>COR projection</span></p>
           <p class="chart-sub" id="chart-sub"></p>
         </figcaption>
         <svg class="chart-svg eq-svg" id="chart" role="img"></svg>
@@ -107,40 +105,40 @@
   <section class="method" id="methode">
     <div class="wrap"><div class="prose" style="max-width:78ch">
       <h2>Method and sources</h2>
-      <p>Generations born from 1940 to 2000. The data come from the COR annual report of June 2026, baseline scenario (Insee central demographic assumptions, hourly labour productivity growth of 0.7% a year from 2040, unemployment rate of 7% from 2040). All of it describes the COR’s case type no.&nbsp;2: a non-managerial private-sector employee with a full, unbroken career, retiring on a full pension. Generations born in 1964 or later retire from 2026 onwards: their values are projections.</p>
+      <p>Generations born from 1940 to 2000, COR case type no.&nbsp;2: a non-managerial private-sector employee with a full, unbroken career, retiring on a full pension. The data come from the COR annual report of June 2026, baseline scenario (hourly productivity growth of 0.7% a year and 7% unemployment from 2040). Generations born in 1964 or later retire from 2026 onwards: their values are projections.</p>
 
-      <h3>Career and retirement of the case type</h3>
+      <h3>Ages of the case type</h3>
       <ul>
-        <li><strong>Age at career start</strong> (methods annex, figure&nbsp;A2.2): 18 years and 3 months up to the 1953 generation, then later and later, up to 22 years and 6 months from the 1974 generation on. The COR stops at the 1990 generation, whose age is held afterwards.</li>
-        <li><strong>Retirement age</strong>: the first age at which the case type is entitled to a full pension on the strength of their insurance record, as the COR assumes when computing its replacement rate. It is the later of two ages: the age at which they reach the required insurance period, and the earliest age open to them, either the legal age or, when they qualify, the early-retirement age for long careers. The rules are those of the law, including the suspension of the 2023 reform by the 2026 social security financing act (COR, tables&nbsp;1.4 and 1.5, for the 1960 generation onwards). As in the COR’s calculations, the case type is born on 1&nbsp;January. When their first year of work is incomplete, it earns them one more quarter than the quarters actually worked, since quarters are credited according to earnings. This reproduces the only age the COR publishes for this case type: 62 for the 1964 generation (table&nbsp;3.3). The retirement age is 60 for the 1940 to 1956 generations (60 years and 9 months for the 1952 generation), then rises to 60 years and 9 months for the 1960 generation, 62 for the 1964 generation, 64 years and 3 months for the 1970 generation and 65 years and 3 months from the 1974 generation on.</li>
-        <li><strong>End of retirement</strong> (figure&nbsp;3.6, supplementary data): 60 plus the generation’s life expectancy at 60, whole population, central mortality scenario. It rises from 85.5 for the 1940 generation to 90.6 for the 2000 generation.</li>
+        <li><strong>Career start</strong> (figure&nbsp;A2.2): 18 years and 3 months for the 1940 generation, 22 years and 6 months from the 1974 generation on.</li>
+        <li><strong>Retirement</strong>: the first age at which a full pension is available under the law (required insurance period, legal age, early retirement for long careers, suspension of the 2023 reform). 60 for the 1940 generation, 62 for the 1964 generation, the only age the COR publishes for this case type (table&nbsp;3.3), and 65 years and 3 months from the 1974 generation on.</li>
+        <li><strong>End of retirement</strong> (figure&nbsp;3.6): 60 plus the generation’s life expectancy at 60, from 85.5 (1940 generation) to 90.6 (2000 generation).</li>
       </ul>
 
       <h3>Contributions</h3>
       <ul>
-        <li><strong>Career length</strong>: from the age at career start to the retirement age, 41.25 to 42.75 years depending on the generation.</li>
-        <li><strong>Contribution rate</strong> (figure&nbsp;3.1): average rate over the whole career, basic scheme (Cnav) and mandatory supplementary scheme (Agirc-Arrco), employee and employer shares, for the COR’s typical non-managerial private-sector employee.</li>
+        <li><strong>Career length</strong>: from career start to retirement.</li>
+        <li><strong>Contribution rate</strong> (figure&nbsp;3.1): average rate over the career, basic scheme (Cnav) and supplementary scheme (Agirc-Arrco), employee and employer shares.</li>
       </ul>
 
       <h3>Pensions</h3>
       <ul>
-        <li><strong>Time in retirement</strong>: from the retirement age to the end of retirement, 25.5 years for the 1940 generation, 23.0 years for the 1974 generation, the lowest, and 25.3 years for the 2000 generation.</li>
-        <li><strong>Gross replacement rate</strong>: the COR publishes a net replacement rate (figure&nbsp;3.3): net pension at award over the average of the last 12 net wages, typical non-managerial private-sector employee (COR case no.&nbsp;2), full-rate retirement with no reduction or bonus, excluding the Agirc-Arrco solidarity coefficient. To express it against the gross wage, like the contribution rate, it is multiplied by the wage’s net-to-gross ratio and divided by the pension’s net-to-gross ratio, taken in the year before retirement for the wage and in the year of retirement for the pension: gross pension / gross wage = (net pension / net wage) × (net wage / gross wage) / (net pension / gross pension). The wage ratio is the one in figure&nbsp;1 of the book (average non-managerial wage; employee contributions, CSG and CRDS; IPP rate schedules), available from 1950 to 2020 and held at its 2020 level after that. The pension ratio is that of the average pension of retirees living in France (COR, supplementary data file), available from 2009 and held at its 2009 level before that. Moving to gross lowers the rate by about 15&nbsp;%, almost uniformly across generations.</li>
-        <li><strong>Unfunded share</strong> (figure&nbsp;2.13): each year, the share of pension spending not covered by resources, i.e. (spending − resources) / spending, baseline scenario, EPR convention (in line with current legislation). Only projected years, from 2026, are counted; observed years and years of surplus count as zero. The share reaches 1.4% in 2030, 8.5% in 2050 and 15.6% in 2070, the last projection year, and is held at that level afterwards. Each generation draws its pension from its retirement age to the end of its retirement: the hatched depth follows the unfunded share year by year.</li>
+        <li><strong>Time in retirement</strong>: from retirement to the end of retirement.</li>
+        <li><strong>Gross replacement rate</strong>: the net replacement rate published by the COR (figure&nbsp;3.3: net pension at award over the average of the last 12 net wages), converted to gross with the net-to-gross ratios of wages and pensions. The conversion lowers the rate by about 15&nbsp;%, almost uniformly across generations.</li>
+        <li><strong>Unfunded share</strong> (figure&nbsp;2.13): each year, (spending − resources) / spending, for projected years only. It reaches 1.4% in 2030, 8.5% in 2050 and 15.6% in 2070, and is held at that level afterwards. The hatched depth follows this share over each generation’s retirement.</li>
       </ul>
 
       <h3>Balancing the system</h3>
-      <p>For each year up to 2070, the COR computes the level each of the three levers, used alone, would need to reach for resources to cover spending (figure&nbsp;2.24, baseline scenario). The tool applies the gap between that level and the level projected under current law, from 2026 on; the 2070 level is held afterwards.</p>
+      <p>For each year up to 2070, the COR computes the level each lever, used alone, would need to reach to balance the system (figure&nbsp;2.24). The tool applies the gap with the level projected under current law, from 2026 on:</p>
       <ul>
-        <li><strong>Higher contributions</strong>: the balancing overall contribution rate exceeds the projected rate by 1.4% in 2030, 4.5% in 2040 and 18.5% in 2070. Each generation’s contribution rate is raised in the same proportion for each year of its career after 2025.</li>
-        <li><strong>Later retirement</strong>: the balancing average effective retirement age exceeds the projected age by 0.3 years in 2030, 0.8 years in 2040 and 3.0 years in 2070. Each generation works this extra time in the year it retires, at the same contribution rate, and its retirement is shortened by as much.</li>
-        <li><strong>Lower pensions</strong>: the balancing average pension of retirees relative to wages is below the projected level by 1.7% in 2030, 4.6% in 2040 and 16.3% in 2070. Each generation’s pension is cut in the same proportion for each year of its retirement.</li>
+        <li><strong>Higher contributions</strong>: rate raised by 1.4% in 2030, 4.5% in 2040 and 18.5% in 2070 (proportionally), for career years after 2025.</li>
+        <li><strong>Later retirement</strong>: +0.3 years in 2030, +0.8 years in 2040 and +3.0 years in 2070. Each generation works this extra time when it retires, and its retirement is shortened by as much.</li>
+        <li><strong>Lower pensions</strong>: −1.7% in 2030, −4.6% in 2040 and −16.3% in 2070, applied to each year of retirement.</li>
       </ul>
-      <p>The levers apply to the system as a whole; spreading them generation by generation is the author’s approximation, which ignores, for example, the bonus a later departure would earn.</p>
+      <p>These levers apply to the system as a whole; spreading them by generation is the author’s approximation.</p>
 
       <h3>Reading the areas</h3>
-      <p>Each area is a length of time multiplied by a rate, expressed in years of wages. Both rates are expressed against gross wages. They still do not refer to the same wage: the contribution rate applies to wages over the whole career, the replacement rate to the wage at the end of the career, which is usually higher.</p>
-      <p>The durations are those of the case type, not the average career and retirement lengths the COR publishes for each generation as a whole (figures&nbsp;3.2 and 3.6). The COR’s replacement rate assumes a full career and a full-rate retirement, so it does not apply to an average career, which is 2 to 6.5 years shorter depending on the generation. The case type is therefore not the average member of their generation, but one and the same path that can be compared from one generation to the next.</p>
+      <p>Both rates are expressed against gross wages, but not the same wage: the contribution rate applies to wages over the whole career, the replacement rate to the wage at the end of the career, which is usually higher.</p>
+      <p>The case type is not the average member of their generation: the COR’s replacement rate assumes a full career, longer than the average one. It is, however, one and the same path that can be compared from one generation to the next.</p>
 
       <h3>Sources</h3>
       <ul class="src">
@@ -175,6 +173,6 @@
 </footer>
 
 <script src="donnees/equite-generations.js?v=8"></script>
-<script src="equite.js?v=13"></script>
+<script src="equite.js?v=14"></script>
 </body>
 </html>
